@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  # Production container (Nginx serving static build)
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runner
+    container_name: rentnow-web-prod
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:80"
+    environment:
+      - NODE_ENV=production
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://localhost/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # Development container with hot-reload (optional: run with docker compose up app-dev)
+  app-dev:
+    image: node:20-alpine
+    container_name: rentnow-web-dev
+    working_dir: /app
+    volumes:
+      - .:/app
+      - /app/node_modules
+    ports:
+      - "5173:3000"
+    command: sh -c "npm install && npm run dev"
+    environment:
+      - NODE_ENV=development
