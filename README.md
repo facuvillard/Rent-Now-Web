@@ -16,8 +16,13 @@ Este proyecto fue sometido a una reingeniería completa de arquitectura, depende
   - Carruseles obsoletos incompatibles con React 18 (`@brainhubeu/react-carousel`, `react-filepond`) reemplazados por galerías responsivas y un cargador de imágenes nativo con arrastrar y soltar (drag & drop) directo a Firebase Storage.
   - Horarios de atención: reemplazo del selector rígido por un **Editor Semanal Intuitivo** (`WeeklyScheduleEditor.jsx`) de lunes a domingo y feriados con franjas de 30 minutos y conmutador abierto/cerrado.
 - **React Router v6**: Enrutamiento declarativo mediante `<Routes>`, `<Route element={...}>`, `useNavigate()`, `useParams()`, y guardias de seguridad `PrivateRoute`.
+- **Migración de Backend a Java 21 + Spring Boot 3 + PostgreSQL**:
+  - Sustitución de Firebase Firestore por un backend robusto en Spring Boot 3.3 con Spring Data JPA y PostgreSQL 16.
+  - Autenticación mediante tokens JWT sin estado (stateless) y sincronización con `localStorage` y eventos de sesión.
+  - Nueva capa de API REST en inglés (`src/api/client.js`, `complexes.js`, `spaces.js`, `bookings.js`, `users.js`, `reviews.js`) manteniendo compatibilidad con las vistas existentes mediante fachadas.
 - **Soporte Docker Multi-Stage**: Entorno de producción en contenedor Nginx Alpine ultraligero con compresión Gzip, cabeceras de seguridad y fallback de SPA, además de servicio de desarrollo con recarga en vivo (hot reload).
 - **Corrección de Errores Latentes de API**: Corrección de fugas de suscripción en `onSnapshot` de Firestore, comparaciones de fechas con `Timestamp`, y validación de tipos.
+
 
 ---
 
