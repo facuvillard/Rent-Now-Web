@@ -1,38 +1,22 @@
-# ==========================================
-# Multi-Stage Dockerfile for Rent Now Web
-# ==========================================
-
-# Stage 1: Build the application
 FROM node:20-alpine AS builder
-
 WORKDIR /app
-
-# Copy package files first for cached dependency installation
-COPY package.json package-lock.json* ./
-
-# Install dependencies
-RUN npm install
-
-# Copy application source code
+COPY package.json package-lock.json ./
+RUN npm ci
 COPY . .
 
-# Build production bundle with Vite
+# Vite incrusta estas variables en el bundle al compilar
+ARG VITE_API_URL=http://localhost:8080/api
+ARG VITE_GOOGLE_CLIENT_ID=
+ARG VITE_GOOGLE_MAPS_KEY=
+ENV VITE_API_URL=$VITE_API_URL VITE_GOOGLE_CLIENT_ID=$VITE_GOOGLE_CLIENT_ID \
+    VITE_GOOGLE_MAPS_KEY=$VITE_GOOGLE_MAPS_KEY
 RUN npm run build
 
-# Stage 2: Serve application with Nginx
 FROM nginx:alpine AS runner
-
-# Remove default nginx html
 RUN rm -rf /usr/share/nginx/html/*
-
-# Copy built assets from builder stage
 COPY --from=builder /app/dist /usr/share/nginx/html
-
-# Copy custom Nginx configuration
 COPY nginx.conf /etc/nginx/conf.d/default.conf
-
-# Expose HTTP port
 EXPOSE 80
-
-# Run nginx in foreground
+HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
+  CMD wget -q -O - http://127.0.0.1/health || exit 1
 CMD ["nginx", "-g", "daemon off;"]

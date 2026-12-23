@@ -1,25 +1,19 @@
-version: '3.8'
-
 services:
-  # Production container (Nginx serving static build)
+  # Producción: nginx sirviendo el build
   app:
     build:
       context: .
-      dockerfile: Dockerfile
       target: runner
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8080/api}
+        VITE_GOOGLE_CLIENT_ID: ${VITE_GOOGLE_CLIENT_ID:-}
+        VITE_GOOGLE_MAPS_KEY: ${VITE_GOOGLE_MAPS_KEY:-}
     container_name: rentnow-web-prod
     restart: unless-stopped
     ports:
       - "${PORT:-3000}:80"
-    environment:
-      - NODE_ENV=production
-    healthcheck:
-      test: ["CMD-SHELL", "wget -q -O - http://127.0.0.1/health || exit 1"]
-      interval: 30s
-      timeout: 5s
-      retries: 3
 
-  # Development container with hot-reload (optional: run with docker compose up app-dev)
+  # Desarrollo con recarga en vivo: docker compose up app-dev
   app-dev:
     image: node:20-alpine
     container_name: rentnow-web-dev
@@ -29,6 +23,9 @@ services:
       - /app/node_modules
     ports:
       - "5173:3000"
-    command: sh -c "npm install && npm run dev"
+    command: sh -c "npm install && npm run dev -- --host"
     environment:
-      - NODE_ENV=development
+      VITE_API_URL: ${VITE_API_URL:-http://localhost:8080/api}
+      VITE_GOOGLE_CLIENT_ID: ${VITE_GOOGLE_CLIENT_ID:-}
+      VITE_GOOGLE_MAPS_KEY: ${VITE_GOOGLE_MAPS_KEY:-}
+    profiles: [dev]
