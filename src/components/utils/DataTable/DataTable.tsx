@@ -6,6 +6,7 @@ import {
 import FileDownloadIcon from '@mui/icons-material/FileDownload';
 import SearchIcon from '@mui/icons-material/Search';
 import Loading from '../Loading';
+import { useIsPhone } from '../useIsPhone';
 
 export interface Column<T> {
   title: string;
@@ -36,6 +37,7 @@ export default function DataTable<T>({ title, rows = [], columns, rowKey, action
   const [page, setPage] = useState(0);
   const [pageSize, setPageSize] = useState(10);
   const [search, setSearch] = useState('');
+  const phone = useIsPhone();
   const term = search.trim().toLowerCase();
   const filtered = term ? rows.filter((row) => columns.some((c) => String(c.value(row)).toLowerCase().includes(term))) : rows;
   const current = Math.min(page, Math.max(0, Math.ceil(filtered.length / pageSize) - 1));
@@ -80,6 +82,20 @@ export default function DataTable<T>({ title, rows = [], columns, rowKey, action
         </Box>
       ) : !filtered.length ? (
         <Typography sx={{ p: 5, textAlign: 'center', color: '#64748B' }}>{empty}</Typography>
+      ) : phone ? (
+        <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0 }}>
+          {filtered.slice(current * pageSize, (current + 1) * pageSize).map((row) => (
+            <Box component="li" key={rowKey(row)} sx={{ p: 2, borderTop: '1px solid', borderColor: 'divider' }}>
+              {columns.map((c) => (
+                <Box key={c.title} display="flex" justifyContent="space-between" alignItems="center" gap={2} py={0.25}>
+                  <Typography variant="body2" color="text.secondary">{c.title}</Typography>
+                  <Box sx={{ minWidth: 0, textAlign: 'right', overflowWrap: 'anywhere' }}>{c.render ? c.render(row) : c.value(row)}</Box>
+                </Box>
+              ))}
+              {actions && <Box display="flex" justifyContent="flex-end" gap={1} mt={1}>{actions(row)}</Box>}
+            </Box>
+          ))}
+        </Box>
       ) : (
         <TableContainer>
           <Table sx={{ minWidth: 650 }}>
@@ -116,7 +132,7 @@ export default function DataTable<T>({ title, rows = [], columns, rowKey, action
         page={current}
         onPageChange={(_, next) => setPage(next)}
         onRowsPerPageChange={(e) => (setPageSize(Number(e.target.value)), setPage(0))}
-        labelRowsPerPage="Filas por página:"
+        labelRowsPerPage={phone ? 'Filas' : 'Filas por página:'}
         labelDisplayedRows={({ from, to, count }) => `${from}-${to} de ${count}`}
       />
     </Paper>

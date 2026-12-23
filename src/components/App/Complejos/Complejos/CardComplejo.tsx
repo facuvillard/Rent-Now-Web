@@ -83,7 +83,7 @@ const CardComplejo = ({ complejo }: { complejo: Complex }) => {
           </Typography>
 
           <Box sx={{ display: 'flex', alignItems: 'center', color: '#64748B', gap: 0.5 }}>
-            <LocationOnIcon fontSize="small" sx={{ color: '#F59E0B' }} />
+            <LocationOnIcon fontSize="small" sx={{ color: 'primary.dark' }} />
             <Typography variant="body2" sx={{ color: '#64748B' }}>
               {location}
             </Typography>

@@ -52,7 +52,7 @@ const SideBarButton = ({
           py: 1.2,
           px: 2.5,
           color: isSelected ? "primary.main" : "grey.300",
-          bgcolor: isSelected ? "rgba(245, 158, 11, 0.15)" : "transparent",
+          bgcolor: isSelected ? "rgba(252, 201, 49, 0.15)" : "transparent",
           borderLeft: isSelected ? "4px solid" : "4px solid transparent",
           borderColor: isSelected ? "primary.main" : "transparent",
           "&:hover": {

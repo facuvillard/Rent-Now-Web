@@ -1,113 +1,43 @@
+// Tema común a rent-now-admin-web y rent-now-client-web: mantener los dos archivos iguales.
 import { createTheme } from '@mui/material/styles';
+
+const ink = '#1E293B';
+/** Por debajo de 900 px se usa con el dedo: todo lo tocable mide al menos 44 px. */
+const phone = '@media (max-width: 899.95px)';
 
 const theme = createTheme({
   palette: {
-    primary: {
-      main: '#F59E0B',      // Rent Now Golden Amber
-      light: '#FDE68A',
-      dark: '#D97706',
-      contrastText: '#1E293B',
-    },
-    secondary: {
-      main: '#1E293B',      // Modern Slate Dark
-      light: '#334155',
-      dark: '#0F172A',
-      contrastText: '#FFFFFF',
-    },
-    background: {
-      default: '#F8FAFC',
-      paper: '#FFFFFF',
-    },
-    success: {
-      main: '#10B981',
-      light: '#D1FAE5',
-      dark: '#047857',
-    },
-    error: {
-      main: '#EF4444',
-      light: '#FEE2E2',
-      dark: '#B91C1C',
-    },
-    warning: {
-      main: '#F59E0B',
-      light: '#FEF3C7',
-      dark: '#B45309',
-    },
-    info: {
-      main: '#3B82F6',
-      light: '#DBEAFE',
-      dark: '#1D4ED8',
-    },
-    text: {
-      primary: '#0F172A',
-      secondary: '#64748B',
-    },
+    primary: { main: '#FCC931', light: '#FDE68A', dark: '#E0AC16', contrastText: ink },
+    secondary: { main: ink, light: '#334155', dark: '#0F172A', contrastText: '#FFFFFF' },
+    background: { default: '#F8FAFC', paper: '#FFFFFF' },
+    text: { primary: ink, secondary: '#64748B' },
+    success: { main: '#047857', light: '#D1FAE5', dark: '#065F46' },
+    error: { main: '#DC2626', light: '#FEE2E2', dark: '#B91C1C' },
     divider: '#E2E8F0',
   },
   typography: {
-    fontFamily: "'Inter', 'Raleway', -apple-system, BlinkMacSystemFont, sans-serif",
-    h1: { fontWeight: 800, letterSpacing: '-0.025em' },
-    h2: { fontWeight: 700, letterSpacing: '-0.02em' },
-    h3: { fontWeight: 700, letterSpacing: '-0.015em' },
-    h4: { fontWeight: 600, letterSpacing: '-0.01em' },
-    h5: { fontWeight: 600 },
-    h6: { fontWeight: 600 },
-    subtitle1: { fontWeight: 500, color: '#475569' },
-    subtitle2: { fontWeight: 500, color: '#64748B' },
-    body1: { fontSize: '0.95rem', lineHeight: 1.6 },
-    body2: { fontSize: '0.875rem', lineHeight: 1.5 },
+    fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
     button: { textTransform: 'none', fontWeight: 600 },
   },
-  shape: {
-    borderRadius: 10,
-  },
+  shape: { borderRadius: 10 },
   components: {
     MuiButton: {
+      defaultProps: { disableElevation: true },
       styleOverrides: {
-        root: {
-          borderRadius: 8,
-          padding: '8px 20px',
-          boxShadow: 'none',
-          transition: 'all 0.2s ease-in-out',
-          '&:hover': {
-            boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
-            transform: 'translateY(-1px)',
-          },
-        },
-        containedPrimary: {
-          fontWeight: 700,
-        },
+        root: { [phone]: { minHeight: 44 } },
+        // El amarillo no se lee como texto sobre fondo claro.
+        textPrimary: { color: ink },
+        outlinedPrimary: { color: ink },
       },
     },
-    MuiCard: {
-      styleOverrides: {
-        root: {
-          borderRadius: 12,
-          boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05)',
-          border: '1px solid #E2E8F0',
-          transition: 'box-shadow 0.2s ease, transform 0.2s ease',
-          '&:hover': {
-            boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04)',
-          },
-        },
-      },
+    MuiIconButton: {
+      styleOverrides: { root: { [phone]: { minWidth: 44, minHeight: 44 } }, colorPrimary: { color: ink } },
     },
-    MuiPaper: {
-      styleOverrides: {
-        rounded: {
-          borderRadius: 12,
-        },
-      },
-    },
-    MuiTableCell: {
-      styleOverrides: {
-        head: {
-          fontWeight: 600,
-          backgroundColor: '#F8FAFC',
-          color: '#475569',
-        },
-      },
-    },
+    MuiFormLabel: { styleOverrides: { root: { '&.Mui-focused': { color: ink } } } },
+    MuiCheckbox: { styleOverrides: { root: { [phone]: { padding: 10 } } } },
+    MuiMenuItem: { styleOverrides: { root: { [phone]: { minHeight: 44 } } } },
+    MuiLink: { styleOverrides: { root: { color: ink, textDecorationColor: 'currentColor' } } },
+    MuiTab: { styleOverrides: { root: { textTransform: 'none', fontWeight: 600, '&.Mui-selected': { color: ink } } } },
   },
 });
 

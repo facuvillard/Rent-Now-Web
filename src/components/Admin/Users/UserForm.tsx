@@ -53,7 +53,7 @@ export default function UserForm({ onSaved, onCancel }: Props) {
         {field('phone', 'Teléfono')}
       </Grid>
       {error && <Alert severity="error" sx={{ mt: 2 }}>{error}</Alert>}
-      <Stack direction="row" spacing={2} justifyContent="flex-end" mt={2}>
+      <Stack className="dialog-actions" direction="row" spacing={2} justifyContent="flex-end" mt={2}>
         <Button color="inherit" onClick={onCancel}>Cancelar</Button>
         <Button type="submit" variant="contained" disabled={busy}>Crear Usuario</Button>
       </Stack>

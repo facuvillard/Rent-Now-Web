@@ -58,7 +58,7 @@ export default function BookingDetail({ booking, onClose, onChanged }: Props) {
         <TextField fullWidth label="Motivo (opcional)" value={reason} onChange={(e) => setReason(e.target.value)} sx={{ mt: 1 }} />
       )}
       {error && <Alert severity="error" sx={{ mt: 2 }}>{error}</Alert>}
-      <Stack direction="row" spacing={2} justifyContent="flex-end" mt={2}>
+      <Stack className="dialog-actions" direction="row" spacing={2} justifyContent="flex-end" mt={2}>
         <Button color="inherit" onClick={onClose}>Volver</Button>
         {cancelling ? (
           <Button

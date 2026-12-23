@@ -6,7 +6,7 @@ import LogoutIcon from '@mui/icons-material/Logout';
 import StadiumIcon from '@mui/icons-material/Stadium';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import { useNavigate, Link as RouterLink } from 'react-router-dom';
-import logoHorizontal from '../../assets/img/logos/rentnow-letra.png';
+import logoHorizontal from '../../assets/img/logos/logo-horizontal-blanco.png';
 import { clearSession } from 'auth/session';
 import { ComplejoContext } from 'components/App/Context/ComplejoContext';
 import { WHATSAPP_URL } from 'constants/support';

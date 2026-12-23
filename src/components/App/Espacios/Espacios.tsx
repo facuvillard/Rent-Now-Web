@@ -59,7 +59,7 @@ export default function Espacios() {
                     <Chip label={`${space.turnMinutes} min`} size="small" variant="outlined" />
                     <Chip label={space.status} size="small" color={space.status === 'Disponible' ? 'success' : 'default'} />
                   </Stack>
-                  <Typography variant="h6" color="primary.main" fontWeight={700}>{money(space.price)} / hora</Typography>
+                  <Typography variant="h6" fontWeight={700}>{money(space.price)} / hora</Typography>
                 </CardContent>
                 <CardActions sx={{ justifyContent: 'space-between' }}>
                   <Button size="small" color="error" startIcon={<DeleteIcon />} onClick={() => setDoomed(space)}>Eliminar</Button>

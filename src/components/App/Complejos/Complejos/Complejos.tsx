@@ -27,7 +27,7 @@ export default function Complejos() {
   if (!complexes.length) {
     return (
       <Paper elevation={0} sx={{ p: 6, textAlign: 'center', border: '1px solid #E2E8F0', borderRadius: 3 }}>
-        <SportsSoccerIcon sx={{ fontSize: 64, color: '#F59E0B', mb: 2 }} />
+        <SportsSoccerIcon sx={{ fontSize: 64, color: 'primary.dark', mb: 2 }} />
         <Typography variant="h5" sx={{ fontWeight: 700, mb: 1 }}>No tienes complejos registrados</Typography>
         <Typography sx={{ color: '#64748B', mb: 3 }}>Registra tu primer complejo para cargar canchas y reservas.</Typography>
         {newButton('Registrar mi primer complejo')}
