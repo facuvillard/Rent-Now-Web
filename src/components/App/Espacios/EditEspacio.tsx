@@ -23,7 +23,7 @@ export default function EditEspacio() {
         submitLabel="Actualizar Datos"
         onSubmit={async (input) => {
           await updateSpace(space.id, input);
-          alert.success('Espacio actualizado correctamente');
+          alert.success('Cancha actualizada');
         }}
       />
       {alert.node}

@@ -15,7 +15,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: './src/test/setup.ts',
-    env: { VITE_API_URL: 'http://api.test/api', VITE_GOOGLE_CLIENT_ID: '' },
+    env: { VITE_API_URL: 'http://api.test/api' },
     testTimeout: 20000,
   },
 });

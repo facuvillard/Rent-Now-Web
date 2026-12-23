@@ -2,8 +2,7 @@ import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
-import EditComplejo from 'components/App/Complejos/EditComplejo/EditComplejo';
-import RegisterComplejo from 'components/App/Complejos/RegisterComplejo/RegisterComplejo';
+import { EditComplejo, RegisterComplejo } from 'components/App/Complejos/ComplexForm';
 import EditEspacio from 'components/App/Espacios/EditEspacio';
 import Espacios from 'components/App/Espacios/Espacios';
 import RegisterEspacio from 'components/App/Espacios/RegisterEspacio';
@@ -12,6 +11,7 @@ import { complex, renderAt, signIn, space } from './fixtures';
 import { API, server } from './server';
 
 const image = () => new File(['x'], 'foto.png', { type: 'image/png' });
+const route = { path: '/c/:idComplejo', route: '/c/c1' };
 
 async function choose(label: RegExp, option: string) {
   await userEvent.click(screen.getByRole('combobox', { name: label }));
@@ -34,95 +34,52 @@ describe('fotos', () => {
   });
 });
 
-describe('alta de complejo', () => {
-  it('envía los datos de todos los pasos', async () => {
+describe('complejo', () => {
+  it('se registra en un solo formulario y queda pendiente de habilitación', async () => {
     let body: unknown;
     server.use(
-      http.post(`${API}/media`, () => HttpResponse.json({ url: 'http://img/1.png' })),
       http.post(`${API}/complexes`, async ({ request }) => {
         body = await request.json();
-        return HttpResponse.json(complex);
+        return HttpResponse.json({ ...complex, enabled: false });
       }),
     );
     renderAt(<RegisterComplejo />);
-    const next = () => userEvent.click(screen.getByRole('button', { name: /Siguiente|Finalizar/ }));
-
-    await next();
+    await userEvent.click(screen.getByRole('button', { name: 'Registrar complejo' }));
     expect(screen.getByText(/entre 3 y 80/)).toBeInTheDocument();
-    await userEvent.type(screen.getByRole('textbox', { name: /Nombre del Complejo/ }), 'El Potrero');
+    await userEvent.type(screen.getByRole('textbox', { name: /Nombre del complejo/ }), 'El Potrero');
     await userEvent.type(screen.getByRole('textbox', { name: /Teléfono/ }), '3511234567');
-    await userEvent.type(screen.getByRole('textbox', { name: /Correo/ }), 'potrero@test.com');
-    await next();
-    await userEvent.upload(screen.getByTestId('photo-input'), image());
-    await screen.findByAltText('Foto 1');
-    await next();
     await choose(/Provincia/, 'Córdoba');
     await userEvent.type(screen.getByRole('combobox', { name: /Ciudad/ }), 'Córdoba');
     await userEvent.type(screen.getByRole('textbox', { name: /Calle/ }), 'Colón');
     await userEvent.type(screen.getByRole('textbox', { name: /Número/ }), '10');
-    await next();
     await userEvent.click(screen.getByRole('checkbox', { name: 'Abre Lunes' }));
-    await next();
-
-    await waitFor(() => expect(body).toBeDefined());
+    await userEvent.click(screen.getByRole('button', { name: 'Registrar complejo' }));
+    expect(await screen.findByText(/Deshabilitado/)).toBeInTheDocument();
     expect(body).toMatchObject({
-      name: 'El Potrero',
-      phone: '3511234567',
-      email: 'potrero@test.com',
-      photos: ['http://img/1.png'],
-      province: 'Córdoba',
-      city: 'Córdoba',
-      street: 'Colón',
-      number: '10',
+      name: 'El Potrero', phone: '3511234567', province: 'Córdoba', city: 'Córdoba', street: 'Colón', number: '10',
       schedules: { MONDAY: { open: false }, TUESDAY: { open: true, from: '08:00', to: '23:00' } },
     });
   });
-});
 
-describe('edición de complejo', () => {
-  const open = () => {
+  it('se edita en el mismo formulario', async () => {
+    let body: unknown;
     signIn();
-    server.use(http.get(`${API}/complexes/c1`, () => HttpResponse.json(complex)));
-    renderAt(<EditComplejo />, { path: '/c/:idComplejo', route: '/c/c1' });
-  };
-
-  it('guardar horarios no envía otras secciones', async () => {
-    let body: object = {};
     server.use(
+      http.get(`${API}/complexes/c1`, () => HttpResponse.json(complex)),
       http.patch(`${API}/complexes/c1`, async ({ request }) => {
-        body = (await request.json()) as object;
+        body = await request.json();
         return HttpResponse.json(complex);
       }),
     );
-    open();
-    await userEvent.click(await screen.findByRole('button', { name: 'Días y Horarios de Atención' }));
-    await userEvent.click(screen.getByRole('button', { name: 'Actualizar Horarios' }));
+    renderAt(<EditComplejo />, route);
+    await userEvent.click(await screen.findByRole('button', { name: 'Guardar cambios' }));
     expect(await screen.findByText(/se guardaron/)).toBeInTheDocument();
-    expect(Object.keys(body)).toEqual(['schedules']);
-  });
-
-  it('pide la baja con un motivo', async () => {
-    let body: unknown;
-    server.use(
-      http.post(`${API}/complexes/c1/deletion-request`, async ({ request }) => {
-        body = await request.json();
-        return new HttpResponse(null, { status: 204 });
-      }),
-    );
-    open();
-    await userEvent.click(await screen.findByRole('button', { name: 'Solicitud de Baja del Complejo' }));
-    await userEvent.click(screen.getByRole('button', { name: 'Solicitar Baja del Complejo' }));
-    await userEvent.type(screen.getByRole('textbox', { name: /Motivo/ }), 'Cierro');
-    await userEvent.click(screen.getByRole('button', { name: 'Confirmar Solicitud' }));
-    expect(await screen.findByText(/Recibimos tu solicitud/)).toBeInTheDocument();
-    expect(body).toEqual({ reason: 'Cierro' });
+    expect(body).toMatchObject({ name: 'El Potrero', street: 'Colón' });
   });
 });
 
-describe('espacios', () => {
-  const route = { path: '/c/:idComplejo', route: '/c/c1' };
-
-  it('crea un espacio', async () => {
+describe('canchas', () => {
+  it('crea una cancha con la duración elegida', async () => {
     let body: unknown;
     server.use(
       http.post(`${API}/spaces`, async ({ request }) => {
@@ -132,13 +89,14 @@ describe('espacios', () => {
     );
     renderAt(<RegisterEspacio />, route);
     await userEvent.type(screen.getByRole('textbox', { name: /Nombre/ }), 'Cancha 2');
-    await choose(/Tipo de Espacio/, 'Cancha Paddle');
+    await choose(/Deporte/, 'Cancha Paddle');
     await userEvent.type(screen.getByRole('spinbutton', { name: /Precio/ }), '1500');
-    await userEvent.click(screen.getByRole('button', { name: 'Registrar Espacio' }));
-    await waitFor(() => expect(body).toMatchObject({ complexId: 'c1', name: 'Cancha 2', spaceType: 'Cancha Paddle', price: 1500 }));
+    await choose(/Duración/, '90 minutos');
+    await userEvent.click(screen.getByRole('button', { name: 'Registrar cancha' }));
+    await waitFor(() => expect(body).toMatchObject({ complexId: 'c1', name: 'Cancha 2', price: 1500, turnMinutes: 90 }));
   });
 
-  it('edita un espacio', async () => {
+  it('edita una cancha', async () => {
     let body: unknown;
     server.use(
       http.get(`${API}/spaces/s1`, () => HttpResponse.json(space)),
@@ -152,11 +110,11 @@ describe('espacios', () => {
     await userEvent.clear(price);
     await userEvent.type(price, '2000');
     await userEvent.click(screen.getByRole('button', { name: 'Actualizar Datos' }));
-    expect(await screen.findByText(/actualizado correctamente/)).toBeInTheDocument();
-    expect(body).toMatchObject({ name: 'Cancha 1', price: 2000 });
+    expect(await screen.findByText('Cancha actualizada')).toBeInTheDocument();
+    expect(body).toMatchObject({ name: 'Cancha 1', price: 2000, turnMinutes: 90 });
   });
 
-  it('elimina un espacio previa confirmación', async () => {
+  it('elimina una cancha previa confirmación', async () => {
     let deleted = false;
     server.use(
       http.get(`${API}/spaces/complex/c1`, () => HttpResponse.json(deleted ? [] : [space])),
@@ -168,6 +126,6 @@ describe('espacios', () => {
     renderAt(<Espacios />, route);
     await userEvent.click(await screen.findByRole('button', { name: 'Eliminar' }));
     await userEvent.click(screen.getByRole('button', { name: 'Sí, Eliminar' }));
-    expect(await screen.findByText(/No tienes espacios/)).toBeInTheDocument();
+    expect(await screen.findByText(/No hay canchas/)).toBeInTheDocument();
   });
 });

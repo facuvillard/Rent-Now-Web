@@ -24,7 +24,7 @@ export default function Espacios() {
     setBusy(true);
     try {
       await deleteSpace(doomed!.id);
-      alert.success('Se ha eliminado el espacio con éxito');
+      alert.success('Cancha eliminada');
       reload();
     } catch (e) {
       alert.fail(e);
@@ -37,15 +37,15 @@ export default function Espacios() {
   return (
     <Box sx={{ py: 2 }}>
       <Box display="flex" justifyContent="space-between" alignItems="center" mb={3} flexWrap="wrap" gap={2}>
-        <Typography variant="h5" fontWeight={700}>Canchas y Espacios Deportivos</Typography>
-        <Button component={Link} to={`${base}/registrar`} variant="contained" startIcon={<AddIcon />}>Nuevo Espacio</Button>
+        <Typography variant="h5" fontWeight={700}>Canchas</Typography>
+        <Button component={Link} to={`${base}/registrar`} variant="contained" startIcon={<AddIcon />}>Nueva cancha</Button>
       </Box>
       {!spaces ? (
         <Loading error={error} />
       ) : loading ? (
         <Loading />
       ) : !spaces.length ? (
-        <Alert severity="info">No tienes espacios registrados. Creá el primero para comenzar a recibir reservas.</Alert>
+        <Alert severity="info">No hay canchas cargadas. Creá la primera para comenzar a recibir reservas.</Alert>
       ) : (
         <Grid container spacing={3}>
           {spaces.map((space) => (
@@ -56,11 +56,9 @@ export default function Espacios() {
                   <Typography variant="h6" fontWeight={700} noWrap>{space.name}</Typography>
                   <Stack direction="row" flexWrap="wrap" gap={0.5} my={1}>
                     <Chip label={space.spaceType} size="small" variant="outlined" />
-                    {space.infrastructure && <Chip label={space.infrastructure} size="small" variant="outlined" />}
+                    <Chip label={`${space.turnMinutes} min`} size="small" variant="outlined" />
                     <Chip label={space.status} size="small" color={space.status === 'Disponible' ? 'success' : 'default'} />
                   </Stack>
-                  {space.capacity && <Typography variant="body2" color="text.secondary">Capacidad: {space.capacity} jugadores</Typography>}
-                  {space.floorType && <Typography variant="body2" color="text.secondary">Piso: {space.floorType}</Typography>}
                   <Typography variant="h6" color="primary.main" fontWeight={700}>{money(space.price)} / hora</Typography>
                 </CardContent>
                 <CardActions sx={{ justifyContent: 'space-between' }}>
@@ -72,8 +70,8 @@ export default function Espacios() {
           ))}
         </Grid>
       )}
-      <Modal title={`¿Eliminar espacio "${doomed?.name ?? ''}"?`} open={!!doomed} setOpen={() => setDoomed(undefined)}>
-        <Typography mb={3}>El espacio deja de aparecer en el catálogo. Sus reservas ya cargadas no se cancelan solas.</Typography>
+      <Modal title={`¿Eliminar cancha "${doomed?.name ?? ''}"?`} open={!!doomed} setOpen={() => setDoomed(undefined)}>
+        <Typography mb={3}>La cancha deja de aparecer en el catálogo. Sus reservas ya cargadas no se cancelan solas.</Typography>
         <Stack direction="row" spacing={2} justifyContent="flex-end">
           <Button color="inherit" onClick={() => setDoomed(undefined)}>Cancelar</Button>
           <Button variant="contained" color="error" disabled={busy} onClick={remove}>Sí, Eliminar</Button>

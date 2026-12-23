@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import type { Action, Subject } from "auth/ability";
-import React, { useState } from "react";
 import {
   Drawer,
   Divider,
@@ -8,26 +7,14 @@ import {
   ListItemButton,
   ListItemIcon,
   ListItemText,
-  Collapse,
   Box,
-  Typography,
 } from "@mui/material";
 import HomeIcon from "@mui/icons-material/Home";
 import GroupIcon from "@mui/icons-material/Group";
 import SettingsIcon from "@mui/icons-material/Settings";
 import SportsSoccerIcon from "@mui/icons-material/SportsSoccer";
 import TodayIcon from "@mui/icons-material/Today";
-import EqualizerIcon from "@mui/icons-material/Equalizer";
-import ExpandLess from "@mui/icons-material/ExpandLess";
-import ExpandMore from "@mui/icons-material/ExpandMore";
-import BlurLinearIcon from "@mui/icons-material/BlurLinear";
-import ListAltOutlinedIcon from "@mui/icons-material/ListAltOutlined";
-import MenuBookIcon from "@mui/icons-material/MenuBook";
-import BarChartIcon from "@mui/icons-material/BarChart";
-import TrendingUpIcon from "@mui/icons-material/TrendingUp";
-import StarIcon from "@mui/icons-material/Star";
-import HourglassFullOutlinedIcon from "@mui/icons-material/HourglassFullOutlined";
-import { Link as RouterLink, useLocation, useParams } from "react-router-dom";
+import { Link as RouterLink, useLocation } from "react-router-dom";
 import { Can } from "auth/can";
 import * as Routes from "../../constants/routes";
 import logoSinLetraAmarillo from "../../assets/img/logos/logo-amarillo-sin-letra.png";
@@ -41,10 +28,7 @@ interface ButtonProps {
   ruta: string;
   icon: ReactNode;
   text: string;
-  sideBarOpenHandler?: () => void;
   isSideBarOpen: boolean;
-  isCollapsable?: boolean;
-  collapsableState?: (open: boolean) => void;
 }
 
 const SideBarButton = ({
@@ -53,10 +37,7 @@ const SideBarButton = ({
   ruta,
   icon,
   text,
-  sideBarOpenHandler,
   isSideBarOpen,
-  isCollapsable,
-  collapsableState,
 }: ButtonProps) => {
   const location = useLocation();
   const isSelected = location.pathname === ruta;
@@ -67,11 +48,6 @@ const SideBarButton = ({
         component={RouterLink}
         to={ruta}
         selected={isSelected}
-        onClick={() => {
-          if (isCollapsable && collapsableState) {
-            collapsableState(false);
-          }
-        }}
         sx={{
           py: 1.2,
           px: 2.5,
@@ -100,11 +76,7 @@ const SideBarButton = ({
   );
 };
 
-export default function Sidebar({ sideBarOpenHandler, isSideBarOpen }: { sideBarOpenHandler: () => void; isSideBarOpen: boolean }) {
-  const [openReservas, setOpenReservas] = useState(true);
-  const [openEstadisticas, setOpenEstadisticas] = useState(false);
-  const [openReportes, setOpenReportes] = useState(false);
-
+export default function Sidebar({ isSideBarOpen }: { isSideBarOpen: boolean }) {
   const location = useLocation();
   // Extract idComplejo from URL if present
   const parts = location.pathname.split("/");
@@ -179,152 +151,35 @@ export default function Sidebar({ sideBarOpenHandler, isSideBarOpen }: { sideBar
             isSideBarOpen={isSideBarOpen}
           />
 
-          <Can I="admin" a="estadisticas">
-            <ListItemButton
-              onClick={() => setOpenEstadisticas((prev) => !prev)}
-              sx={{ py: 1.2, px: 2.5, color: "grey.300" }}
-            >
-              <ListItemIcon sx={{ color: "grey.400", minWidth: 40 }}>
-                <TrendingUpIcon />
-              </ListItemIcon>
-              {isSideBarOpen && <ListItemText primary="Estadísticas" />}
-              {isSideBarOpen && (openEstadisticas ? <ExpandLess /> : <ExpandMore />)}
-            </ListItemButton>
-            <Collapse in={openEstadisticas && isSideBarOpen} timeout="auto" unmountOnExit>
-              <List component="div" disablePadding sx={{ bgcolor: "rgba(0,0,0,0.2)" }}>
-                <SideBarButton
-                  permiso="admin"
-                  elemento="estadisticas"
-                  ruta={Routes.RANKING_CONCURRENCIA}
-                  icon={<BarChartIcon />}
-                  text="Ranking Concurrencia"
-                  isSideBarOpen={isSideBarOpen}
-                />
-              </List>
-            </Collapse>
-          </Can>
-
-          {/* Complejo Owner Routes */}
           {idComplejo && idComplejo !== "registrar" && (
             <>
-              <Can I="read" a="complejo">
-                <SideBarButton
-                  permiso="read"
-                  elemento="complejo"
-                  ruta={`/app/complejos/${idComplejo}`}
-                  icon={<HomeIcon />}
-                  text="Panel Principal"
-                  isSideBarOpen={isSideBarOpen}
-                />
-              </Can>
-
-              <Can I="read" a="reserva">
-                <ListItemButton
-                  onClick={() => setOpenReservas((prev) => !prev)}
-                  sx={{ py: 1.2, px: 2.5, color: "grey.300" }}
-                >
-                  <ListItemIcon sx={{ color: "grey.400", minWidth: 40 }}>
-                    <MenuBookIcon />
-                  </ListItemIcon>
-                  {isSideBarOpen && <ListItemText primary="Reservas" />}
-                  {isSideBarOpen && (openReservas ? <ExpandLess /> : <ExpandMore />)}
-                </ListItemButton>
-                <Collapse in={openReservas && isSideBarOpen} timeout="auto" unmountOnExit>
-                  <List component="div" disablePadding sx={{ bgcolor: "rgba(0,0,0,0.2)" }}>
-                    <SideBarButton
-                      permiso="read"
-                      elemento="reserva"
-                      ruta={`/app/complejos/${idComplejo}/calendario`}
-                      icon={<TodayIcon />}
-                      text="Calendario"
-                      isSideBarOpen={isSideBarOpen}
-                    />
-                    <SideBarButton
-                      permiso="read"
-                      elemento="reserva"
-                      ruta={`/app/complejos/${idComplejo}/reservas/listado`}
-                      icon={<ListAltOutlinedIcon />}
-                      text="Listado Histórico"
-                      isSideBarOpen={isSideBarOpen}
-                    />
-                    <SideBarButton
-                      permiso="read"
-                      elemento="reserva"
-                      ruta={`/app/complejos/${idComplejo}/reservas/pendientes`}
-                      icon={<HourglassFullOutlinedIcon />}
-                      text="Pendientes"
-                      isSideBarOpen={isSideBarOpen}
-                    />
-                  </List>
-                </Collapse>
-              </Can>
-
-              <Can I="read" a="espacio">
-                <SideBarButton
-                  permiso="read"
-                  elemento="espacio"
-                  ruta={`/app/complejos/${idComplejo}/espacios`}
-                  icon={<SportsSoccerIcon />}
-                  text="Canchas / Espacios"
-                  isSideBarOpen={isSideBarOpen}
-                />
-              </Can>
-
-              <Can I="read" a="reporte">
-                <ListItemButton
-                  onClick={() => setOpenReportes((prev) => !prev)}
-                  sx={{ py: 1.2, px: 2.5, color: "grey.300" }}
-                >
-                  <ListItemIcon sx={{ color: "grey.400", minWidth: 40 }}>
-                    <EqualizerIcon />
-                  </ListItemIcon>
-                  {isSideBarOpen && <ListItemText primary="Reportes" />}
-                  {isSideBarOpen && (openReportes ? <ExpandLess /> : <ExpandMore />)}
-                </ListItemButton>
-                <Collapse in={openReportes && isSideBarOpen} timeout="auto" unmountOnExit>
-                  <List component="div" disablePadding sx={{ bgcolor: "rgba(0,0,0,0.2)" }}>
-                    <SideBarButton
-                      permiso="read"
-                      elemento="reporte"
-                      ruta={`/app/complejos/${idComplejo}/reportes/concurrencia`}
-                      icon={<BlurLinearIcon />}
-                      text="Concurrencia"
-                      isSideBarOpen={isSideBarOpen}
-                    />
-                  </List>
-                </Collapse>
-              </Can>
-
-              <Can I="read" a="valoracion">
-                <SideBarButton
-                  permiso="read"
-                  elemento="valoracion"
-                  ruta={`/app/complejos/${idComplejo}/valoraciones/listado`}
-                  icon={<StarIcon />}
-                  text="Opiniones"
-                  isSideBarOpen={isSideBarOpen}
-                />
-              </Can>
-            </>
-          )}
-        </List>
-
-        {/* Bottom configuration */}
-        {idComplejo && idComplejo !== "registrar" && (
-          <List sx={{ pb: 2 }}>
-            <Divider sx={{ borderColor: "rgba(255,255,255,0.08)", mb: 1 }} />
-            <Can I="update" a="complejo">
+              <SideBarButton
+                permiso="read"
+                elemento="reserva"
+                ruta={`/app/complejos/${idComplejo}/agenda`}
+                icon={<TodayIcon />}
+                text="Agenda"
+                isSideBarOpen={isSideBarOpen}
+              />
+              <SideBarButton
+                permiso="read"
+                elemento="espacio"
+                ruta={`/app/complejos/${idComplejo}/espacios`}
+                icon={<SportsSoccerIcon />}
+                text="Canchas"
+                isSideBarOpen={isSideBarOpen}
+              />
               <SideBarButton
                 permiso="update"
                 elemento="complejo"
                 ruta={`/app/complejos/${idComplejo}/modificar`}
                 icon={<SettingsIcon />}
-                text="Configuración"
+                text="Mi complejo"
                 isSideBarOpen={isSideBarOpen}
               />
-            </Can>
-          </List>
-        )}
+            </>
+          )}
+        </List>
       </Box>
     </Drawer>
   );

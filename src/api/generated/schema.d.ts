@@ -20,38 +20,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/admin/reports/ranking": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["ranking"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/auth/google": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["google"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/auth/login": {
         parameters: {
             query?: never;
@@ -76,7 +44,7 @@ export interface paths {
             cookie?: never;
         };
         get: operations["me"];
-        put: operations["update_1"];
+        put?: never;
         post?: never;
         delete?: never;
         options?: never;
@@ -276,22 +244,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/complexes/nearby": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["nearby"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/complexes/{id}": {
         parameters: {
             query?: never;
@@ -305,39 +257,7 @@ export interface paths {
         delete: operations["delete_3"];
         options?: never;
         head?: never;
-        patch: operations["update_3"];
-        trace?: never;
-    };
-    "/api/complexes/{id}/clients": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["clients"];
-        put?: never;
-        post: operations["addClient"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/complexes/{id}/deletion-request": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["requestDeletion"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
+        patch: operations["update_2"];
         trace?: never;
     };
     "/api/complexes/{id}/enabled": {
@@ -356,54 +276,6 @@ export interface paths {
         patch: operations["enabled_1"];
         trace?: never;
     };
-    "/api/complexes/{id}/reports/dashboard": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["dashboard"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/complexes/{id}/reports/occupancy": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["occupancy"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/contact": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["contact"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/health": {
         parameters: {
             query?: never;
@@ -414,22 +286,6 @@ export interface paths {
         get: operations["health"];
         put?: never;
         post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/help": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["help"];
         delete?: never;
         options?: never;
         head?: never;
@@ -463,86 +319,6 @@ export interface paths {
         put?: never;
         post?: never;
         delete: operations["delete_2"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/notifications": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["notifications"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/notifications/mark-all-read": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["readAll"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/notifications/{id}/read": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch: operations["read"];
-        trace?: never;
-    };
-    "/api/reviews": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["review"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/reviews/complex/{complexId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["reviews"];
-        put?: never;
-        post?: never;
-        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -609,7 +385,7 @@ export interface paths {
         delete: operations["delete_1"];
         options?: never;
         head?: never;
-        patch: operations["update_2"];
+        patch: operations["update_1"];
         trace?: never;
     };
     "/api/users": {
@@ -675,38 +451,8 @@ export interface components {
             province?: string;
             role: string;
         };
-        BookingParameters: {
-            /** Format: int32 */
-            cancellationHours?: number;
-            /** Format: int32 */
-            depositPercent?: number;
-            /** Format: int32 */
-            minHoursBeforeBooking?: number;
-        };
-        ClientInput: {
-            email?: string;
-            firstName: string;
-            lastName?: string;
-            phone: string;
-        };
-        ClientResponse: {
-            email?: string;
-            firstName?: string;
-            /** Format: uuid */
-            id?: string;
-            lastName?: string;
-            phone?: string;
-        };
         ComplexInput: {
-            bookingParameters?: components["schemas"]["BookingParameters"];
             city?: string;
-            email?: string;
-            facebook?: string;
-            instagram?: string;
-            /** Format: double */
-            latitude?: number;
-            /** Format: double */
-            longitude?: number;
             name?: string;
             neighborhood?: string;
             number?: string;
@@ -717,23 +463,12 @@ export interface components {
                 [key: string]: components["schemas"]["DaySchedule"];
             };
             street?: string;
-            twitter?: string;
         };
         ComplexResponse: {
-            /** Format: double */
-            averageRating?: number;
-            bookingParameters?: components["schemas"]["BookingParameters"];
             city?: string;
-            email?: string;
             enabled?: boolean;
-            facebook?: string;
             /** Format: uuid */
             id?: string;
-            instagram?: string;
-            /** Format: double */
-            latitude?: number;
-            /** Format: double */
-            longitude?: number;
             name?: string;
             neighborhood?: string;
             number?: string;
@@ -745,48 +480,22 @@ export interface components {
             };
             spaceTypes?: string[];
             street?: string;
-            twitter?: string;
-        };
-        Contact: {
-            email: string;
-            message: string;
-            name: string;
-            phone?: string;
-            subject: string;
         };
         Create: {
             clientEmail?: string;
             clientName?: string;
             clientPhone?: string;
             /** Format: uuid */
-            complexClientId?: string;
-            /** Format: uuid */
             complexId?: string;
-            /** Format: int32 */
-            durationMinutes: number;
             /** Format: uuid */
             spaceId: string;
             /** Format: date-time */
             startTime: string;
         };
-        Dashboard: {
-            /** Format: int64 */
-            appBookings?: number;
-            /** Format: int64 */
-            completed?: number;
-            /** Format: int64 */
-            counterBookings?: number;
-            spaces?: components["schemas"]["SpaceStats"][];
-            /** Format: int64 */
-            unfulfilled?: number;
-        };
         DaySchedule: {
             from?: string;
             open?: boolean;
             to?: string;
-        };
-        DeletionRequest: {
-            reason: string;
         };
         Enabled: {
             enabled: boolean;
@@ -794,22 +503,8 @@ export interface components {
         Forgot: {
             email: string;
         };
-        Google: {
-            idToken: string;
-        };
         Health: {
             status?: string;
-        };
-        Help: {
-            message: string;
-            subject: string;
-        };
-        HistoryEntry: {
-            /** Format: date-time */
-            date?: string;
-            reason?: string;
-            /** @enum {string} */
-            status?: "CREADA" | "CONFIRMADA" | "EN_CURSO" | "FINALIZADA" | "CANCELADA" | "SIN_CONCURRENCIA";
         };
         Login: {
             email: string;
@@ -821,70 +516,15 @@ export interface components {
         Message: {
             message?: string;
         };
-        NotificationResponse: {
-            /** Format: uuid */
-            bookingId?: string;
-            /** Format: uuid */
-            complexId?: string;
-            /** Format: date-time */
-            createdAt?: string;
-            /** Format: date-time */
-            endTime?: string;
-            /** Format: uuid */
-            id?: string;
-            message?: string;
-            read?: boolean;
-            spaceName?: string;
-            /** Format: date-time */
-            startTime?: string;
-            title?: string;
-            type?: string;
-        };
-        Occupancy: {
-            cells?: components["schemas"]["OccupancyCell"][];
-            /** Format: int64 */
-            total?: number;
-        };
-        OccupancyCell: {
-            /** Format: int64 */
-            bookings?: number;
-            /** @enum {string} */
-            day?: "MONDAY" | "TUESDAY" | "WEDNESDAY" | "THURSDAY" | "FRIDAY" | "SATURDAY" | "SUNDAY";
-            /** Format: int32 */
-            hour?: number;
-            /** Format: uuid */
-            spaceId?: string;
-        };
         Payment: {
             paid: boolean;
         };
-        ProfileUpdate: {
-            address?: string;
-            birthDate?: string;
-            city?: string;
-            firstName?: string;
-            lastName?: string;
-            phone?: string;
-            province?: string;
-        };
-        RankingEntry: {
-            /** Format: int64 */
-            bookings?: number;
-            /** Format: uuid */
-            complexId?: string;
-            complexName?: string;
-        };
         Register: {
-            address?: string;
-            birthDate?: string;
-            city?: string;
             email: string;
             firstName: string;
             lastName: string;
             password: string;
-            phone?: string;
-            province?: string;
-            role?: string;
+            phone: string;
         };
         Reset: {
             password: string;
@@ -910,11 +550,9 @@ export interface components {
             durationMinutes?: number;
             /** Format: date-time */
             endTime?: string;
-            history?: components["schemas"]["HistoryEntry"][];
             /** Format: uuid */
             id?: string;
             paid?: boolean;
-            reviewed?: boolean;
             /** Format: uuid */
             seriesId?: string;
             /** Format: uuid */
@@ -924,26 +562,7 @@ export interface components {
             /** Format: date-time */
             startTime?: string;
             /** @enum {string} */
-            status?: "CREADA" | "CONFIRMADA" | "EN_CURSO" | "FINALIZADA" | "CANCELADA" | "SIN_CONCURRENCIA";
-        };
-        ReviewInput: {
-            /** Format: uuid */
-            bookingId: string;
-            comment?: string;
-            /** Format: int32 */
-            score: number;
-        };
-        ReviewResponse: {
-            clientName?: string;
-            comment?: string;
-            /** Format: uuid */
-            complexId?: string;
-            /** Format: date-time */
-            createdAt?: string;
-            /** Format: uuid */
-            id?: string;
-            /** Format: int32 */
-            score?: number;
+            status?: "CONFIRMADA" | "CANCELADA";
         };
         Series: {
             booking: components["schemas"]["Create"];
@@ -962,50 +581,35 @@ export interface components {
             startTime?: string;
         };
         SpaceInput: {
-            /** Format: int32 */
-            capacity?: number;
             /** Format: uuid */
             complexId?: string;
-            description?: string;
-            floorType?: string;
-            infrastructure?: string;
             name?: string;
             photos?: string[];
             /** Format: double */
             price?: number;
             spaceType?: string;
             status?: string;
+            /** Format: int32 */
+            turnMinutes?: number;
         };
         SpaceResponse: {
-            /** Format: int32 */
-            capacity?: number;
             /** Format: uuid */
             complexId?: string;
-            description?: string;
-            floorType?: string;
             /** Format: uuid */
             id?: string;
-            infrastructure?: string;
             name?: string;
             photos?: string[];
             /** Format: double */
             price?: number;
             spaceType?: string;
             status?: string;
-        };
-        SpaceStats: {
-            /** Format: int64 */
-            completed?: number;
-            /** Format: uuid */
-            spaceId?: string;
-            spaceName?: string;
-            /** Format: int64 */
-            unfulfilled?: number;
+            /** Format: int32 */
+            turnMinutes?: number;
         };
         StatusUpdate: {
             reason?: string;
             /** @enum {string} */
-            status: "CREADA" | "CONFIRMADA" | "EN_CURSO" | "FINALIZADA" | "CANCELADA" | "SIN_CONCURRENCIA";
+            status: "CONFIRMADA" | "CANCELADA";
         };
         UserResponse: {
             address?: string;
@@ -1018,7 +622,6 @@ export interface components {
             id?: string;
             lastName?: string;
             phone?: string;
-            profileComplete?: boolean;
             province?: string;
             role?: string;
         };
@@ -1047,52 +650,6 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ComplexResponse"][];
-                };
-            };
-        };
-    };
-    ranking: {
-        parameters: {
-            query: {
-                date: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["RankingEntry"][];
-                };
-            };
-        };
-    };
-    google: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["Google"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["Session"];
                 };
             };
         };
@@ -1129,30 +686,6 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["UserResponse"];
-                };
-            };
-        };
-    };
-    update_1: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ProfileUpdate"];
-            };
-        };
         responses: {
             /** @description OK */
             200: {
@@ -1266,7 +799,7 @@ export interface operations {
             query?: {
                 from?: string;
                 to?: string;
-                status?: "CREADA" | "CONFIRMADA" | "EN_CURSO" | "FINALIZADA" | "CANCELADA" | "SIN_CONCURRENCIA";
+                status?: "CONFIRMADA" | "CANCELADA";
                 spaceId?: string;
             };
             header?: never;
@@ -1409,7 +942,6 @@ export interface operations {
     search: {
         parameters: {
             query?: {
-                province?: string;
                 city?: string;
                 spaceType?: string;
             };
@@ -1474,30 +1006,6 @@ export interface operations {
             };
         };
     };
-    nearby: {
-        parameters: {
-            query: {
-                lat: number;
-                lng: number;
-                radius?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["ComplexResponse"][];
-                };
-            };
-        };
-    };
     get_3: {
         parameters: {
             query?: never;
@@ -1540,7 +1048,7 @@ export interface operations {
             };
         };
     };
-    update_3: {
+    update_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -1563,80 +1071,6 @@ export interface operations {
                 content: {
                     "*/*": components["schemas"]["ComplexResponse"];
                 };
-            };
-        };
-    };
-    clients: {
-        parameters: {
-            query?: {
-                phone?: string;
-            };
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["ClientResponse"][];
-                };
-            };
-        };
-    };
-    addClient: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ClientInput"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["ClientResponse"];
-                };
-            };
-        };
-    };
-    requestDeletion: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["DeletionRequest"];
-            };
-        };
-        responses: {
-            /** @description Accepted */
-            202: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
             };
         };
     };
@@ -1666,77 +1100,6 @@ export interface operations {
             };
         };
     };
-    dashboard: {
-        parameters: {
-            query: {
-                date: string;
-            };
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["Dashboard"];
-                };
-            };
-        };
-    };
-    occupancy: {
-        parameters: {
-            query: {
-                from: string;
-                to: string;
-            };
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["Occupancy"];
-                };
-            };
-        };
-    };
-    contact: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["Contact"];
-            };
-        };
-        responses: {
-            /** @description Accepted */
-            202: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
     health: {
         parameters: {
             query?: never;
@@ -1754,28 +1117,6 @@ export interface operations {
                 content: {
                     "*/*": components["schemas"]["Health"];
                 };
-            };
-        };
-    };
-    help: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["Help"];
-            };
-        };
-        responses: {
-            /** @description Accepted */
-            202: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
             };
         };
     };
@@ -1848,112 +1189,6 @@ export interface operations {
             };
         };
     };
-    notifications: {
-        parameters: {
-            query?: {
-                unreadOnly?: boolean;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["NotificationResponse"][];
-                };
-            };
-        };
-    };
-    readAll: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description No Content */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    read: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description No Content */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    review: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ReviewInput"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["ReviewResponse"];
-                };
-            };
-        };
-    };
-    reviews: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                complexId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["ReviewResponse"][];
-                };
-            };
-        };
-    };
     create_1: {
         parameters: {
             query?: never;
@@ -2005,7 +1240,6 @@ export interface operations {
             query: {
                 spaceType?: string;
                 date: string;
-                durationMinutes?: number;
             };
             header?: never;
             path: {
@@ -2068,7 +1302,7 @@ export interface operations {
             };
         };
     };
-    update_2: {
+    update_1: {
         parameters: {
             query?: never;
             header?: never;

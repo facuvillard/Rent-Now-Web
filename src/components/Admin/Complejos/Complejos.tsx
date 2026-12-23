@@ -4,15 +4,13 @@ import VisibilityIcon from '@mui/icons-material/Visibility';
 import { getAllComplexes, setComplexEnabled, type Complex } from 'api';
 import DataTable from 'components/utils/DataTable/DataTable';
 import Modal from 'components/utils/Dialog/Dialog';
-import MapView from 'components/utils/MapView';
 import { useAlert } from 'components/utils/useAlert';
 import { useLoad } from 'components/utils/useLoad';
 import { address } from 'utils/format';
 
 function Detail({ complex: c }: { complex: Complex }) {
   const rows = [
-    ['Dirección', address(c)], ['Provincia', c.province], ['Teléfono', c.phone], ['Email', c.email],
-    ['Facebook', c.facebook], ['Instagram', c.instagram], ['Twitter / X', c.twitter], ['Deportes', c.spaceTypes.join(', ')],
+    ['Dirección', address(c)], ['Provincia', c.province], ['Teléfono', c.phone], ['Deportes', c.spaceTypes.join(', ')],
   ];
   return (
     <Stack spacing={2}>
@@ -21,7 +19,6 @@ function Detail({ complex: c }: { complex: Complex }) {
           <Typography key={label} variant="body2"><strong>{label}:</strong> {value || '-'}</Typography>
         ))}
       </Box>
-      {c.latitude != null && c.longitude != null && <MapView position={{ lat: c.latitude, lng: c.longitude }} />}
       <Box display="flex" flexWrap="wrap" gap={1}>
         {c.photos.map((url, i) => (
           <Box component="img" key={url} src={url} alt={`Foto ${i + 1}`} sx={{ width: 180, height: 130, objectFit: 'cover', borderRadius: 2 }} />

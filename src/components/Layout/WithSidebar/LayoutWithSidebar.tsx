@@ -26,7 +26,6 @@ export default function LayoutWithSidebar({ title, breadcrumbs, children }: Layo
         isSideBarOpen={isSBOpen}
       />
       <Sidebar
-        sideBarOpenHandler={sideBarOpenHandler}
         isSideBarOpen={isSBOpen}
       />
       <Backdrop
