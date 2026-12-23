@@ -43,3 +43,9 @@ export function renderAt(element: ReactNode, { path = '/', route = path, state }
     </AuthProvider>,
   );
 }
+
+/** Simula una pantalla angosta: las consultas de ancho máximo pasan a ser verdaderas. */
+export function usePhone() {
+  window.matchMedia = (query: string) =>
+    ({ matches: query.includes('max-width'), media: query, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} }) as unknown as MediaQueryList;
+}

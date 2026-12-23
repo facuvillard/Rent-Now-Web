@@ -32,8 +32,8 @@ const Title = ({ breadcrumbs, titulo }: { breadcrumbs?: Breadcrumb[]; titulo: st
         backgroundColor: "#FFFFFF",
         border: "1px solid #E2E8F0",
         borderRadius: 3,
-        my: 2.5,
-        py: 2.5,
+        my: 1,
+        py: 1.5,
         px: { xs: 2, sm: 4 },
         alignItems: "center",
         justifyContent: "space-between",
@@ -41,7 +41,7 @@ const Title = ({ breadcrumbs, titulo }: { breadcrumbs?: Breadcrumb[]; titulo: st
       }}
     >
       <Typography
-        variant={matches ? "h4" : "h6"}
+        variant={matches ? "h5" : "h6"}
         sx={{ fontWeight: 700, color: "#0F172A" }}
       >
         {titulo}
@@ -64,12 +64,12 @@ const Title = ({ breadcrumbs, titulo }: { breadcrumbs?: Breadcrumb[]; titulo: st
                 size="small"
                 clickable
                 sx={{
-                  backgroundColor: '#FEF3C7',
-                  color: '#92400E',
+                  backgroundColor: 'primary.light',
+                  color: 'text.primary',
                   fontWeight: 600,
                   fontSize: '0.8rem',
                   '&:hover': {
-                    backgroundColor: '#FDE68A',
+                    backgroundColor: 'primary.main',
                   },
                 }}
               />

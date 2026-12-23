@@ -27,7 +27,7 @@ export const RegisterSuccessComplejo = ({ name }: { name: string }) => {
         ¡Felicitaciones!
       </Typography>
 
-      <Typography variant="h6" sx={{ fontWeight: 600, color: '#F59E0B', mb: 3 }}>
+      <Typography variant="h6" sx={{ fontWeight: 600, color: 'text.secondary', mb: 3 }}>
         Tu complejo "{name}" fue registrado con éxito
       </Typography>
 

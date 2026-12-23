@@ -13,3 +13,9 @@ afterAll(() => server.close());
 
 // jsdom no lo implementa y react-big-calendar lo usa al tocar la agenda.
 document.elementFromPoint = () => null;
+
+// Cada test parte de una pantalla de escritorio.
+const desktop = window.matchMedia;
+afterEach(() => {
+  window.matchMedia = desktop;
+});

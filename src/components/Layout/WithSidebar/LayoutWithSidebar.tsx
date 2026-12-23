@@ -4,6 +4,8 @@ import React, { useState } from "react";
 import Sidebar from "../Sidebar";
 import Navbar from "../Navbar";
 import { Container, Backdrop, Box, Toolbar } from "@mui/material";
+import PhoneLayout from "../PhoneLayout";
+import { useIsPhone } from "../../utils/useIsPhone";
 import Title from "../../utils/Title/Title";
 
 interface LayoutProps {
@@ -15,9 +17,13 @@ interface LayoutProps {
 export default function LayoutWithSidebar({ title, breadcrumbs, children }: LayoutProps) {
   const [isSBOpen, setIsSBOpen] = useState(true);
 
+  const phone = useIsPhone();
+
   const sideBarOpenHandler = () => {
     setIsSBOpen((prev) => !prev);
   };
+
+  if (phone) return <PhoneLayout title={title}>{children}</PhoneLayout>;
 
   return (
     <Box sx={{ display: "flex", minHeight: "100vh", bgcolor: "background.default" }}>

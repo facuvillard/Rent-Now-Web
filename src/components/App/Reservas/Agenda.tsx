@@ -11,9 +11,11 @@ import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import { getComplex, getDayBookings, getSpaces, type Booking } from 'api';
 import Modal from 'components/utils/Dialog/Dialog';
 import Loading from 'components/utils/Loading';
+import { useIsPhone } from 'components/utils/useIsPhone';
 import { useAlert } from 'components/utils/useAlert';
 import { useLoad } from 'components/utils/useLoad';
 import { toDateInput } from 'utils/format';
+import AgendaList from './AgendaList';
 import BookingDetail from './BookingDetail';
 import NewBookingDialog, { type Pick } from './NewBookingDialog';
 import { dayWindow } from './shift';
@@ -35,6 +37,12 @@ export default function Agenda() {
   const venue = useLoad(() => Promise.all([getComplex(idComplejo!), getSpaces(idComplejo!)]), [idComplejo]);
   const bookings = useLoad(async () => ({ date, list: await getDayBookings(idComplejo!, date) }), [idComplejo, date]);
   const alert = useAlert();
+  const phone = useIsPhone();
+  const [version, setVersion] = useState(0);
+  const refresh = () => {
+    bookings.reload();
+    setVersion((v) => v + 1);
+  };
 
   if (!venue.data) return <Loading error={venue.error} />;
   const [complex, spaces] = venue.data;
@@ -59,8 +67,24 @@ export default function Agenda() {
     booking,
   }));
 
+  const current = bookings.data?.date === date ? bookings.data.list : undefined;
+
   return (
-    <Box sx={{ pb: 4 }}>
+    <Box sx={{ pb: phone ? 0 : 4 }}>
+      {phone ? (
+        <AgendaList
+          complexId={idComplejo!}
+          spaces={spaces}
+          date={date}
+          bookings={bookings.error ? undefined : current}
+          error={bookings.error}
+          version={version}
+          onDate={setDate}
+          onBook={setPick}
+          onSelect={setSelected}
+        />
+      ) : (
+        <>
       <Stack direction="row" alignItems="center" spacing={1} mb={2} flexWrap="wrap" useFlexGap>
         <IconButton aria-label="Día anterior" onClick={() => move(-1)}><ChevronLeftIcon /></IconButton>
         <TextField size="small" type="date" label="Fecha" value={date} onChange={(e) => e.target.value && setDate(e.target.value)} InputLabelProps={{ shrink: true }} />
@@ -102,6 +126,8 @@ export default function Agenda() {
           />
         </Box>
       </Box>
+        </>
+      )}
       <Modal title="Nueva reserva" open={!!pick} setOpen={() => setPick(undefined)} size="sm">
         {pick && (
           <NewBookingDialog
@@ -113,7 +139,7 @@ export default function Agenda() {
             onCreated={(message) => {
               setPick(undefined);
               alert.success(message);
-              bookings.reload();
+              refresh();
             }}
           />
         )}
@@ -126,7 +152,7 @@ export default function Agenda() {
             onClose={() => setSelected(undefined)}
             onChanged={(message) => {
               alert.success(message);
-              bookings.reload();
+              refresh();
             }}
           />
         )}

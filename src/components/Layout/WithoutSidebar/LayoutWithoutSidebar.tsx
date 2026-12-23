@@ -3,6 +3,8 @@ import type { Breadcrumb } from "constants/breadcrumbs";
 import React from "react";
 import Navbar from "../Navbar";
 import { Container, Box, Toolbar } from "@mui/material";
+import PhoneLayout from "../PhoneLayout";
+import { useIsPhone } from "../../utils/useIsPhone";
 import Title from "../../utils/Title/Title";
 
 interface LayoutProps {
@@ -12,6 +14,9 @@ interface LayoutProps {
 }
 
 export default function LayoutWithoutSidebar({ title, breadcrumbs, children }: LayoutProps) {
+  const phone = useIsPhone();
+  if (phone) return <PhoneLayout title={title}>{children}</PhoneLayout>;
+
   return (
     <Box sx={{ minHeight: "100vh", bgcolor: "background.default", display: "flex", flexDirection: "column" }}>
       <Navbar withoutSidebar={true} />

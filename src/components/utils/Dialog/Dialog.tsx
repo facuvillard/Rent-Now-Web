@@ -9,6 +9,7 @@ import {
   Box,
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
+import { useIsPhone } from "../useIsPhone";
 
 interface ModalProps {
   children: React.ReactNode;
@@ -19,6 +20,7 @@ interface ModalProps {
 }
 
 export default function Modal({ children, title, open, setOpen, size = "sm" }: ModalProps) {
+  const phone = useIsPhone();
   const handleClose = () => {
     setOpen(false);
   };
@@ -26,13 +28,14 @@ export default function Modal({ children, title, open, setOpen, size = "sm" }: M
   return (
     <DialogMaterial
       fullWidth
+      fullScreen={phone}
       maxWidth={size}
       open={open}
       onClose={handleClose}
       PaperProps={{
         sx: {
-          borderRadius: 3,
-          p: 1,
+          borderRadius: phone ? 0 : 3,
+          p: phone ? 0 : 1,
         },
       }}
     >
@@ -50,7 +53,19 @@ export default function Modal({ children, title, open, setOpen, size = "sm" }: M
         </IconButton>
       </DialogTitle>
       <Divider />
-      <DialogContent sx={{ p: 2.5 }}>{children}</DialogContent>
+      <DialogContent
+        sx={{
+          p: 2.5,
+          ...(phone && {
+            display: "flex",
+            flexDirection: "column",
+            "& > *": { flex: "1 0 auto", display: "flex", flexDirection: "column" },
+            "& .dialog-actions": { mt: "auto", pt: 2 },
+          }),
+        }}
+      >
+        {children}
+      </DialogContent>
     </DialogMaterial>
   );
 }

@@ -105,7 +105,7 @@ export default function NewBookingDialog({ complexId, spaces, date, pick, onCanc
         Monto por turno: <strong>{money((space.price * space.turnMinutes) / 60)}</strong>
       </Alert>
       {error && <Alert severity="error" sx={{ mt: 2 }}>{error}</Alert>}
-      <Stack direction="row" spacing={2} justifyContent="flex-end" mt={2}>
+      <Stack className="dialog-actions" direction="row" spacing={2} justifyContent="flex-end" mt={2}>
         <Button color="inherit" onClick={onCancel}>Volver</Button>
         <Button type="submit" variant="contained" disabled={busy}>Reservar</Button>
       </Stack>
