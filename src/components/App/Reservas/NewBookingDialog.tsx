@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
-import { Alert, Box, Button, Checkbox, FormControlLabel, Grid, MenuItem, Stack, TextField } from '@mui/material';
+import { Alert, Box, Button, Checkbox, DialogActions, DialogContent, FormControlLabel, MenuItem, TextField, Typography } from '@mui/material';
+import { dialogForm } from 'components/utils/Dialog/Dialog';
 import { createBooking, createSeries, errorMessage, getSlots, setBookingPaid, type Space } from 'api';
 import { useLoad } from 'components/utils/useLoad';
 import { money, shortDate, time } from 'utils/format';
@@ -67,18 +68,14 @@ export default function NewBookingDialog({ complexId, spaces, date, pick, onCanc
   };
 
   return (
-    <Box component="form" noValidate onSubmit={submit}>
-      <Grid container spacing={2}>
-        <Grid item xs={12} sm={6}>
+    <Box component="form" noValidate onSubmit={submit} sx={dialogForm}>
+      <DialogContent>
+        <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' } }}>
           <TextField select fullWidth label="Cancha" value={spaceId} onChange={(e) => (setSpaceId(e.target.value), setStart(''))}>
-            {spaces.map((s) => (
-              <MenuItem key={s.id} value={s.id}>{s.name}</MenuItem>
-            ))}
+            {spaces.map((s) => <MenuItem key={s.id} value={s.id}>{s.name}</MenuItem>)}
           </TextField>
-        </Grid>
-        <Grid item xs={12} sm={6}>
           <TextField select fullWidth label="Horario" value={selected} onChange={(e) => setStart(e.target.value)} disabled={!free.length}
-            helperText={slots.error || (!slots.loading && !free.length ? 'No hay horarios libres ese día' : ' ')}>
+            helperText={slots.error || (!slots.loading && !free.length ? 'No hay horarios libres ese día' : undefined)}>
             {free.map((s) => (
               <MenuItem key={s.startTime} value={s.startTime}>
                 {time(s.startTime)} a {time(s.endTime)}
@@ -86,29 +83,24 @@ export default function NewBookingDialog({ complexId, spaces, date, pick, onCanc
               </MenuItem>
             ))}
           </TextField>
-        </Grid>
-        <Grid item xs={12} sm={6}>
           <TextField fullWidth label="Nombre" value={name} onChange={(e) => setName(e.target.value)} />
-        </Grid>
-        <Grid item xs={12} sm={6}>
-          <TextField fullWidth label="Teléfono" value={phone} onChange={(e) => setPhone(e.target.value)} />
-        </Grid>
-        <Grid item xs={12}>
+          <TextField fullWidth type="tel" label="Teléfono (opcional)" value={phone} onChange={(e) => setPhone(e.target.value)} />
+        </Box>
+        <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', mt: 1 }}>
           <FormControlLabel control={<Checkbox checked={paid} onChange={(e) => setPaid(e.target.checked)} />} label="Pagado" />
           <FormControlLabel control={<Checkbox checked={weekly} onChange={(e) => setWeekly(e.target.checked)} />} label="Turno fijo (cada semana)" />
           {weekly && (
-            <TextField size="small" type="date" label="Repetir hasta" value={until} onChange={(e) => setUntil(e.target.value)} inputProps={{ min: date }} InputLabelProps={{ shrink: true }} />
+            <TextField type="date" label="Repetir hasta" value={until} onChange={(e) => setUntil(e.target.value)} sx={{ mt: 1 }}
+              slotProps={{ htmlInput: { min: date }, inputLabel: { shrink: true } }} />
           )}
-        </Grid>
-      </Grid>
-      <Alert severity="info" sx={{ mt: 1 }}>
-        Monto por turno: <strong>{money((space.price * space.turnMinutes) / 60)}</strong>
-      </Alert>
-      {error && <Alert severity="error" sx={{ mt: 2 }}>{error}</Alert>}
-      <Stack className="dialog-actions" direction="row" spacing={2} justifyContent="flex-end" mt={2}>
-        <Button color="inherit" onClick={onCancel}>Volver</Button>
+        </Box>
+        <Typography sx={{ mt: 1 }}>Precio del turno: <strong>{money((space.price * space.turnMinutes) / 60)}</strong></Typography>
+        {error && <Alert severity="error" sx={{ mt: 2 }}>{error}</Alert>}
+      </DialogContent>
+      <DialogActions>
+        <Button onClick={onCancel}>Volver</Button>
         <Button type="submit" variant="contained" disabled={busy}>Reservar</Button>
-      </Stack>
+      </DialogActions>
     </Box>
   );
 }

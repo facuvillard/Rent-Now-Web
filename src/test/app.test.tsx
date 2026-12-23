@@ -15,7 +15,7 @@ const go = (path: string) => {
 
 beforeEach(() => {
   server.use(
-    http.get(`${API}/complexes/my-complexes`, () => HttpResponse.json([complex])),
+    http.get(`${API}/complexes/my-complexes`, () => HttpResponse.json([complex, { ...complex, id: 'c2', name: 'La Cantera' }])),
     http.get(`${API}/users`, () => HttpResponse.json([user])),
   );
 });
@@ -23,18 +23,35 @@ beforeEach(() => {
 describe('sesión y permisos', () => {
   it('la raíz lleva al ingreso', async () => {
     go('/');
-    expect(await screen.findByRole('heading', { name: 'Iniciar Sesión' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Ingresar' })).toBeInTheDocument();
   });
 
   it('manda a ingresar si no hay sesión', async () => {
     go('/app/complejos');
-    expect(await screen.findByRole('heading', { name: 'Iniciar Sesión' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Ingresar' })).toBeInTheDocument();
   });
 
   it('el dueño ve sus complejos y no la consola de administración', async () => {
     signIn();
     go('/app/complejos');
     expect(await screen.findByText('El Potrero')).toBeInTheDocument();
+  });
+
+  it('con un solo complejo entra directo a la agenda y puede volver a la lista', async () => {
+    signIn();
+    server.use(
+      http.get(`${API}/complexes/my-complexes`, () => HttpResponse.json([complex])),
+      http.get(`${API}/complexes/c1`, () => HttpResponse.json(complex)),
+      http.get(`${API}/spaces/complex/c1`, () => HttpResponse.json([])),
+      http.get(`${API}/spaces/complex/c1/slots`, () => HttpResponse.json([])),
+      http.get(`${API}/bookings/complex/c1`, () => HttpResponse.json([])),
+    );
+    go('/app/complejos');
+    expect(await screen.findByRole('heading', { name: 'Agenda' })).toBeInTheDocument();
+    expect(await screen.findByText('El Potrero')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Mi cuenta' }));
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Mis complejos' }));
+    expect(await screen.findByRole('heading', { name: 'Mis complejos' })).toBeInTheDocument();
   });
 
   it.each([
@@ -46,14 +63,14 @@ describe('sesión y permisos', () => {
     go(path.endsWith('usuarios') ? Paths.USUARIOS : path);
     expect(await screen.findByRole('button', { name: /cerrar sesión/i })).toBeInTheDocument();
     expect(screen.queryByText('El Potrero')).not.toBeInTheDocument();
-    expect(screen.queryByText('Gestión de Usuarios y Roles')).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Usuarios' })).not.toBeInTheDocument();
   });
 
   it('el administrador entra a usuarios', async () => {
     signIn({ ...user, role: 'ADMIN' });
     const { USUARIOS } = await import('constants/routes');
     go(USUARIOS);
-    expect(await screen.findByText('Gestión de Usuarios y Roles')).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Usuarios' })).toBeInTheDocument();
   });
 
   it('ingresa con email y contraseña, y muestra el error de la API', async () => {
@@ -66,11 +83,11 @@ describe('sesión y permisos', () => {
       ),
     );
     go('/login');
-    await userEvent.type(screen.getByLabelText(/Correo/), 'ana@test.com');
+    await userEvent.type(screen.getByLabelText('Email'), 'ana@test.com');
     await userEvent.type(screen.getByLabelText(/^Contraseña/), 'secreta123');
-    await userEvent.click(screen.getByRole('button', { name: 'Ingresar a RentNow' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Ingresar' }));
     expect(await screen.findByText('Credenciales inválidas')).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: 'Ingresar a RentNow' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Ingresar' }));
     expect(await screen.findByText('El Potrero')).toBeInTheDocument();
     expect(getToken()).toBe('nuevo');
   });
@@ -84,7 +101,7 @@ describe('sesión y permisos', () => {
       }),
     );
     go('/login');
-    await userEvent.type(screen.getByLabelText(/Correo/), 'ana@test.com');
+    await userEvent.type(screen.getByLabelText('Email'), 'ana@test.com');
     await userEvent.click(screen.getByRole('button', { name: '¿Olvidaste tu contraseña?' }));
     expect(await screen.findByText(/te enviamos un enlace/)).toBeInTheDocument();
     expect(sent).toEqual({ email: 'ana@test.com' });

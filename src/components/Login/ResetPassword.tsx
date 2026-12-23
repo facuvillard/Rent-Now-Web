@@ -1,8 +1,10 @@
 import { useState, type FormEvent } from 'react';
 import { Link as RouterLink, useSearchParams } from 'react-router-dom';
-import { Alert, Box, Button, Container, Paper, TextField, Typography } from '@mui/material';
+import { Alert, Box, Button } from '@mui/material';
 import { errorMessage, resetPassword } from 'api';
 import { LOGIN } from 'constants/routes';
+import PasswordField from 'components/utils/PasswordField';
+import AuthPage from './AuthPage';
 
 export default function ResetPassword() {
   const [params] = useSearchParams();
@@ -30,29 +32,24 @@ export default function ResetPassword() {
   };
 
   return (
-    <Container maxWidth="xs" sx={{ py: 8 }}>
-      <Paper elevation={4} sx={{ p: 4 }}>
-        <Typography component="h1" variant="h5" sx={{ fontWeight: 800, mb: 2 }}>
-          Nueva contraseña
-        </Typography>
-        {done ? (
-          <Alert severity="success">Contraseña actualizada. Ya podés ingresar.</Alert>
-        ) : !token ? (
-          <Alert severity="error">El enlace no es válido. Pedí uno nuevo desde el ingreso.</Alert>
-        ) : (
-          <Box component="form" onSubmit={submit} noValidate>
-            {error && <Alert severity="error">{error}</Alert>}
-            <TextField margin="normal" fullWidth type="password" label="Contraseña nueva" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
-            <TextField margin="normal" fullWidth type="password" label="Repetí la contraseña" autoComplete="new-password" value={repeat} onChange={(e) => setRepeat(e.target.value)} />
-            <Button type="submit" fullWidth variant="contained" disabled={busy} sx={{ mt: 2 }}>
-              Guardar
-            </Button>
-          </Box>
-        )}
-        <Button component={RouterLink} to={LOGIN} fullWidth sx={{ mt: 2 }}>
-          Ir al ingreso
-        </Button>
-      </Paper>
-    </Container>
+    <AuthPage title="Nueva contraseña">
+      {done ? (
+        <Alert severity="success">Contraseña actualizada. Ya podés ingresar.</Alert>
+      ) : !token ? (
+        <Alert severity="error">El enlace no es válido. Pedí uno nuevo desde el ingreso.</Alert>
+      ) : (
+        <Box component="form" onSubmit={submit} noValidate>
+          {error && <Alert severity="error">{error}</Alert>}
+          <PasswordField label="Contraseña nueva" value={password} onChange={setPassword} isNew />
+          <PasswordField label="Repetí la contraseña" value={repeat} onChange={setRepeat} isNew />
+          <Button type="submit" fullWidth variant="contained" disabled={busy} sx={{ mt: 2 }}>
+            Guardar
+          </Button>
+        </Box>
+      )}
+      <Button component={RouterLink} to={LOGIN} fullWidth sx={{ mt: 2 }}>
+        Ir al ingreso
+      </Button>
+    </AuthPage>
   );
 }

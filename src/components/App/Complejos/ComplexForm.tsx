@@ -1,15 +1,17 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react';
-import { useParams } from 'react-router-dom';
-import { Alert, Box, Button, Grid, Paper, TextField, Typography } from '@mui/material';
+import { Link, useParams } from 'react-router-dom';
+import { Alert, Button, TextField, Typography } from '@mui/material';
 import { createComplex, errorMessage, getComplex, updateComplex, type Complex, type ComplexInput } from 'api';
+import FormCard, { Fields, FormHeading } from 'components/utils/FormCard';
 import Loading from 'components/utils/Loading';
 import LocationPicker from 'components/utils/LocationPicker';
 import LocationFields from 'components/utils/LocationFields';
+import PageHeader from 'components/utils/PageHeader';
 import PhotosField from 'components/utils/PhotosField';
 import WeeklyScheduleEditor, { defaultSchedules } from 'components/utils/Schedule/WeeklyScheduleEditor';
 import { useAlert } from 'components/utils/useAlert';
 import { useLoad } from 'components/utils/useLoad';
-import RegisterSuccessComplejo from './RegisterComplejo/RegisterSuccessComplejo';
+import { COMPLEJOS } from 'constants/routes';
 
 type TextKey = 'name' | 'phone' | 'province' | 'city' | 'neighborhood' | 'street' | 'number';
 
@@ -59,44 +61,49 @@ function ComplexForm({ complex, submitLabel, onSubmit }: { complex?: Complex; su
     }
   };
 
-  const heading = (text: string) => <Typography variant="h6" fontWeight={700} mt={4} mb={2}>{text}</Typography>;
-
   return (
-    <Paper elevation={0} sx={{ maxWidth: 900, mx: 'auto', p: 3, border: '1px solid #E2E8F0', borderRadius: 3 }}>
-      <Box component="form" noValidate onSubmit={submit}>
-        <Grid container spacing={2}>
-          <Grid item xs={12} sm={8}><TextField {...field('name', 'Nombre del complejo')} /></Grid>
-          <Grid item xs={12} sm={4}><TextField {...field('phone', 'Teléfono')} /></Grid>
-          <Grid item xs={12}>
-            <LocationFields province={value.province} city={value.city} onChange={(province, city) => change({ province, city })} />
-          </Grid>
-          <Grid item xs={12} sm={5}><TextField {...field('street', 'Calle')} /></Grid>
-          <Grid item xs={6} sm={3}><TextField {...field('number', 'Número')} /></Grid>
-          <Grid item xs={6} sm={4}><TextField {...field('neighborhood', 'Barrio', false)} /></Grid>
-        </Grid>
-        {heading('Ubicación en el mapa (opcional)')}
-        <Typography variant="body2" color="text.secondary" mb={1}>Tocá el mapa para marcar dónde está el complejo.</Typography>
-        <LocationPicker
-          value={value.latitude != null && value.longitude != null ? { latitude: value.latitude, longitude: value.longitude } : undefined}
-          onChange={change}
-        />
-        {heading('Horarios')}
-        <WeeklyScheduleEditor value={value.schedules} onChange={(schedules) => change({ schedules })} />
-        {heading('Fotos')}
-        <PhotosField value={value.photos} max={5} onChange={(photos) => change({ photos })} />
-        {error && <Alert severity="error" sx={{ mt: 2 }}>{error}</Alert>}
-        <Box display="flex" justifyContent="flex-end" mt={3}>
-          <Button type="submit" variant="contained" disabled={busy}>{submitLabel}</Button>
-        </Box>
-      </Box>
-    </Paper>
+    <FormCard error={error} busy={busy} submitLabel={submitLabel} onSubmit={submit}>
+      <Fields>
+        <TextField {...field('name', 'Nombre del complejo')} />
+        <TextField {...field('phone', 'Teléfono')} />
+        <LocationFields province={value.province} city={value.city} onChange={(province, city) => change({ province, city })} />
+        <TextField {...field('street', 'Calle')} />
+        <TextField {...field('number', 'Número')} />
+        <TextField {...field('neighborhood', 'Barrio (opcional)', false)} />
+      </Fields>
+      <FormHeading>Ubicación en el mapa (opcional)</FormHeading>
+      <Typography variant="body2" sx={{ color: 'text.secondary', mb: 1 }}>Tocá el mapa para marcar dónde está el complejo.</Typography>
+      <LocationPicker
+        value={value.latitude != null && value.longitude != null ? { latitude: value.latitude, longitude: value.longitude } : undefined}
+        onChange={change}
+      />
+      <FormHeading>Horarios</FormHeading>
+      <WeeklyScheduleEditor value={value.schedules} onChange={(schedules) => change({ schedules })} />
+      <FormHeading>Fotos</FormHeading>
+      <PhotosField value={value.photos} max={5} onChange={(photos) => change({ photos })} />
+    </FormCard>
   );
 }
 
 export function RegisterComplejo() {
   const [created, setCreated] = useState('');
-  if (created) return <RegisterSuccessComplejo name={created} />;
-  return <ComplexForm submitLabel="Registrar complejo" onSubmit={async (input) => setCreated((await createComplex(input)).name)} />;
+  if (created) {
+    return (
+      <>
+        <PageHeader title={`Registramos ${created}`} />
+        <Alert severity="info" sx={{ maxWidth: 640, mb: 2 }}>
+          Queda pendiente de habilitación: el equipo de Rent Now lo revisa y después aparece en la web.
+        </Alert>
+        <Button component={Link} to={COMPLEJOS} state={{ all: true }} variant="contained">Ir a mis complejos</Button>
+      </>
+    );
+  }
+  return (
+    <>
+      <PageHeader title="Nuevo complejo" back={COMPLEJOS} />
+      <ComplexForm submitLabel="Registrar complejo" onSubmit={async (input) => setCreated((await createComplex(input)).name)} />
+    </>
+  );
 }
 
 export function EditComplejo() {
@@ -105,7 +112,8 @@ export function EditComplejo() {
   const alert = useAlert();
   if (loading || error || !data) return <Loading error={error} />;
   return (
-    <Box sx={{ py: 2 }}>
+    <>
+      <PageHeader title="Mi complejo" />
       <ComplexForm
         key={data.id}
         complex={data}
@@ -116,6 +124,6 @@ export function EditComplejo() {
         }}
       />
       {alert.node}
-    </Box>
+    </>
   );
 }

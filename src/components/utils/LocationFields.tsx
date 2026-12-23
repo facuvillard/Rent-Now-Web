@@ -27,7 +27,7 @@ export default function LocationFields({ province, city, onChange }: Props) {
 
   return (
     <>
-      <TextField select fullWidth required margin="normal" label="Provincia" value={province} onChange={(e) => onChange(e.target.value, '')}>
+      <TextField select fullWidth required label="Provincia" value={province} onChange={(e) => onChange(e.target.value, '')}>
         {options.map((name) => (
           <MenuItem key={name} value={name}>
             {name}
@@ -41,7 +41,7 @@ export default function LocationFields({ province, city, onChange }: Props) {
         inputValue={city}
         onInputChange={(_, value, reason) => reason !== 'reset' && search(value)}
         onChange={(_, value) => onChange(province, value ?? '')}
-        renderInput={(params) => <TextField {...params} margin="normal" required label="Ciudad" />}
+        renderInput={(params) => <TextField {...params} required label="Ciudad" />}
       />
     </>
   );

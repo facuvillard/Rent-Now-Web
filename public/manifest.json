@@ -1,6 +1,6 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "Rent Now",
+  "name": "Rent Now — Complejos",
   "icons": [
     {
       "src": "rentnow-logo.ico",
@@ -10,6 +10,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#1D1D1F",
+  "background_color": "#F5F5F6"
 }

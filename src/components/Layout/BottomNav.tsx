@@ -1,16 +1,17 @@
-import { BottomNavigation, BottomNavigationAction, Paper } from '@mui/material';
+import { BottomNavigation, BottomNavigationAction, Box } from '@mui/material';
 import { Link, useLocation } from 'react-router-dom';
-import { useNavItems } from './useNavItems';
+import type { NavItem } from './useNavItems';
 
-export default function BottomNav() {
-  const items = useNavItems();
+export default function BottomNav({ items }: { items: NavItem[] }) {
   const { pathname } = useLocation();
   if (!items.length) return null;
-  const current = items.find((i) => pathname.startsWith(i.path))?.path ?? false;
 
   return (
-    <Paper component="nav" elevation={8} square sx={{ position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 'appBar', pb: 'env(safe-area-inset-bottom)' }}>
-      <BottomNavigation showLabels value={current} sx={{ height: 60 }}>
+    <Box
+      component="nav"
+      sx={{ position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 'appBar', bgcolor: 'background.paper', borderTop: '1px solid', borderColor: 'divider', pb: 'env(safe-area-inset-bottom)' }}
+    >
+      <BottomNavigation showLabels value={items.find((i) => pathname.startsWith(i.path))?.path ?? false} sx={{ height: 60 }}>
         {items.map((item) => (
           <BottomNavigationAction
             key={item.path}
@@ -19,10 +20,10 @@ export default function BottomNav() {
             value={item.path}
             label={item.text}
             icon={item.icon}
-            sx={{ '&.Mui-selected': { color: 'text.primary', bgcolor: 'primary.light' } }}
+            sx={{ maxWidth: 'none', borderTop: '4px solid transparent', '&.Mui-selected': { borderTopColor: 'secondary.main', '& .MuiBottomNavigationAction-label': { fontWeight: 700, fontSize: '0.75rem' } } }}
           />
         ))}
       </BottomNavigation>
-    </Paper>
+    </Box>
   );
 }

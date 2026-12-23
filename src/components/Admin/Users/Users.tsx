@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Box, Button, Chip, Switch } from '@mui/material';
+import { Button, Switch } from '@mui/material';
 import { getUsers, setUserEnabled, type User } from 'api';
 import { useAuth } from 'auth/AuthProvider';
 import DataTable from 'components/utils/DataTable/DataTable';
@@ -25,29 +25,29 @@ export default function Users() {
   };
 
   return (
-    <Box sx={{ py: 2 }}>
+    <>
       <DataTable
-        title="Gestión de Usuarios y Roles"
+        title="Usuarios"
         rows={data}
         loading={loading && !data}
         error={error}
         rowKey={(u) => u.id}
-        toolbar={<Button variant="contained" size="small" onClick={() => setCreating(true)}>Agregar Usuario</Button>}
+        toolbar={<Button variant="contained" onClick={() => setCreating(true)}>Nuevo usuario</Button>}
         columns={[
-          { title: 'NOMBRE', value: fullName },
-          { title: 'EMAIL', value: (u) => u.email },
-          { title: 'ROL', value: (u) => ROLES[u.role], render: (u) => <Chip size="small" label={ROLES[u.role]} color={u.role === 'ADMIN' ? 'primary' : 'default'} /> },
-          { title: 'TELÉFONO', value: (u) => u.phone || '-' },
+          { title: 'Nombre', value: fullName },
+          { title: 'Email', value: (u) => u.email },
+          { title: 'Rol', value: (u) => ROLES[u.role] },
+          { title: 'Teléfono', value: (u) => u.phone || '-' },
           {
-            title: 'HABILITADO',
+            title: 'Habilitado',
             value: (u) => (u.enabled ? 'Sí' : 'No'),
             render: (u) => (
-              <Switch checked={u.enabled} disabled={u.id === me?.id} onChange={() => toggle(u)} inputProps={{ 'aria-label': `Habilitar a ${fullName(u)}` }} />
+              <Switch checked={u.enabled} disabled={u.id === me?.id} onChange={() => toggle(u)} slotProps={{ input: { 'aria-label': `Habilitar a ${fullName(u)}` } }} />
             ),
           },
         ]}
       />
-      <Modal title="Nuevo Usuario" open={creating} setOpen={() => setCreating(false)} size="md">
+      <Modal title="Nuevo usuario" form open={creating} onClose={() => setCreating(false)}>
         {creating && (
           <UserForm
             onCancel={() => setCreating(false)}
@@ -60,6 +60,6 @@ export default function Users() {
         )}
       </Modal>
       {alert.node}
-    </Box>
+    </>
   );
 }

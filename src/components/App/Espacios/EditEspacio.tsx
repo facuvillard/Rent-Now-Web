@@ -1,8 +1,7 @@
-import { Link, useParams } from 'react-router-dom';
-import { Box, Button, Typography } from '@mui/material';
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import { useParams } from 'react-router-dom';
 import { getSpace, updateSpace } from 'api';
 import Loading from 'components/utils/Loading';
+import PageHeader from 'components/utils/PageHeader';
 import { useAlert } from 'components/utils/useAlert';
 import { useLoad } from 'components/utils/useLoad';
 import SpaceForm from './SpaceForm';
@@ -13,20 +12,17 @@ export default function EditEspacio() {
   const { data: space, loading, error } = useLoad(() => getSpace(idEspacio!), [idEspacio]);
   if (loading || error || !space) return <Loading error={error} />;
   return (
-    <Box sx={{ py: 2, maxWidth: 900, mx: 'auto' }}>
-      <Button component={Link} to={`/app/complejos/${idComplejo}/espacios`} variant="outlined" color="inherit" startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
-        Volver
-      </Button>
-      <Typography variant="h5" fontWeight={700} mb={2}>Editar Cancha: {space.name}</Typography>
+    <>
+      <PageHeader title={space.name} back={`/app/complejos/${idComplejo}/espacios`} />
       <SpaceForm
         space={space}
-        submitLabel="Actualizar Datos"
+        submitLabel="Guardar cambios"
         onSubmit={async (input) => {
           await updateSpace(space.id, input);
           alert.success('Cancha actualizada');
         }}
       />
       {alert.node}
-    </Box>
+    </>
   );
 }

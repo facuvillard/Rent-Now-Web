@@ -1,15 +1,14 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Alert, Box, Button, Card, CardActions, CardContent, CardMedia, Chip, Grid, Stack, Typography } from '@mui/material';
-import AddIcon from '@mui/icons-material/Add';
-import DeleteIcon from '@mui/icons-material/Delete';
-import EditIcon from '@mui/icons-material/Edit';
+import { Box, Button, Card, Chip, DialogActions, DialogContent, Typography } from '@mui/material';
 import { deleteSpace, getSpaces, type Space } from 'api';
-import imgPlaceHolder from 'assets/img/image-placeholder.png';
 import Modal from 'components/utils/Dialog/Dialog';
 import Loading from 'components/utils/Loading';
+import PageHeader from 'components/utils/PageHeader';
+import Thumb from 'components/utils/Thumb';
 import { useAlert } from 'components/utils/useAlert';
 import { useLoad } from 'components/utils/useLoad';
+import { sportName } from 'constants/spaces';
 import { money } from 'utils/format';
 
 export default function Espacios() {
@@ -35,49 +34,39 @@ export default function Espacios() {
   };
 
   return (
-    <Box sx={{ py: 2 }}>
-      <Box display="flex" justifyContent="space-between" alignItems="center" mb={3} flexWrap="wrap" gap={2}>
-        <Typography variant="h5" fontWeight={700}>Canchas</Typography>
-        <Button component={Link} to={`${base}/registrar`} variant="contained" startIcon={<AddIcon />}>Nueva cancha</Button>
-      </Box>
-      {!spaces ? (
+    <>
+      <PageHeader title="Canchas" action={<Button component={Link} to={`${base}/registrar`} variant="contained">Nueva cancha</Button>} />
+      {!spaces || loading ? (
         <Loading error={error} />
-      ) : loading ? (
-        <Loading />
       ) : !spaces.length ? (
-        <Alert severity="info">No hay canchas cargadas. Creá la primera para comenzar a recibir reservas.</Alert>
+        <Typography>No hay canchas cargadas. Creá la primera para empezar a recibir reservas.</Typography>
       ) : (
-        <Grid container spacing={3}>
+        <Box sx={{ display: 'grid', gap: 1.5, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' } }}>
           {spaces.map((space) => (
-            <Grid key={space.id} item xs={12} sm={6} md={4} lg={3}>
-              <Card elevation={0} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 3, height: '100%' }}>
-                <CardMedia component="img" height="180" image={space.photos[0] ?? imgPlaceHolder} alt={space.name} />
-                <CardContent>
-                  <Typography variant="h6" fontWeight={700} noWrap>{space.name}</Typography>
-                  <Stack direction="row" flexWrap="wrap" gap={0.5} my={1}>
-                    <Chip label={space.spaceType} size="small" variant="outlined" />
-                    <Chip label={`${space.turnMinutes} min`} size="small" variant="outlined" />
-                    <Chip label={space.status} size="small" color={space.status === 'Disponible' ? 'success' : 'default'} />
-                  </Stack>
-                  <Typography variant="h6" fontWeight={700}>{money(space.price)} / hora</Typography>
-                </CardContent>
-                <CardActions sx={{ justifyContent: 'space-between' }}>
-                  <Button size="small" color="error" startIcon={<DeleteIcon />} onClick={() => setDoomed(space)}>Eliminar</Button>
-                  <Button size="small" variant="outlined" startIcon={<EditIcon />} component={Link} to={`${base}/${space.id}/modificar`}>Editar</Button>
-                </CardActions>
-              </Card>
-            </Grid>
+            <Card key={space.id} sx={{ display: 'flex' }}>
+              <Thumb src={space.photos[0]} />
+              <Box sx={{ p: 2, pb: 1, minWidth: 0, flexGrow: 1 }}>
+                <Typography variant="h3" component="h2">{space.name}</Typography>
+                <Typography variant="body2" sx={{ color: 'text.secondary' }}>{sportName(space.spaceType)} · turnos de {space.turnMinutes} min</Typography>
+                <Typography sx={{ fontWeight: 600 }}>{money(space.price)} por hora</Typography>
+                {space.status !== 'Disponible' && <Chip size="small" color="warning" variant="outlined" label="En mantenimiento" sx={{ mt: 0.5 }} />}
+                <Box sx={{ display: 'flex', ml: -1, mt: 0.5 }}>
+                  <Button component={Link} to={`${base}/${space.id}/modificar`}>Editar</Button>
+                  <Button color="error" onClick={() => setDoomed(space)}>Eliminar</Button>
+                </Box>
+              </Box>
+            </Card>
           ))}
-        </Grid>
+        </Box>
       )}
-      <Modal title={`¿Eliminar cancha "${doomed?.name ?? ''}"?`} open={!!doomed} setOpen={() => setDoomed(undefined)}>
-        <Typography mb={3}>La cancha deja de aparecer en el catálogo. Sus reservas ya cargadas no se cancelan solas.</Typography>
-        <Stack direction="row" spacing={2} justifyContent="flex-end">
-          <Button color="inherit" onClick={() => setDoomed(undefined)}>Cancelar</Button>
-          <Button variant="contained" color="error" disabled={busy} onClick={remove}>Sí, Eliminar</Button>
-        </Stack>
+      <Modal title={`¿Eliminar ${doomed?.name ?? ''}?`} open={!!doomed} onClose={() => setDoomed(undefined)}>
+        <DialogContent>Deja de aparecer en la web. Sus reservas ya cargadas no se cancelan solas.</DialogContent>
+        <DialogActions>
+          <Button onClick={() => setDoomed(undefined)}>No, volver</Button>
+          <Button variant="contained" color="error" disabled={busy} onClick={remove}>Sí, eliminar</Button>
+        </DialogActions>
       </Modal>
       {alert.node}
-    </Box>
+    </>
   );
 }

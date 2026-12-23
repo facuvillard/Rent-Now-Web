@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Alert, Box, Button, CircularProgress, Grid, IconButton, Typography } from '@mui/material';
+import { Alert, Box, Button, CircularProgress, IconButton, Typography } from '@mui/material';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { errorMessage, uploadPhoto } from 'api';
@@ -38,23 +38,21 @@ export default function PhotosField({ value, onChange, max }: Props) {
   return (
     <Box>
       {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
-      <Grid container spacing={2} sx={{ mb: value.length ? 2 : 0 }}>
+      <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))', gap: 1.5, mb: value.length ? 2 : 0 }}>
         {value.map((url, i) => (
-          <Grid item xs={6} sm={4} md={3} key={url}>
-            <Box sx={{ position: 'relative' }}>
+            <Box key={url} sx={{ position: 'relative' }}>
               <Box component="a" href={url} target="_blank" rel="noopener noreferrer">
-                <Box component="img" src={url} alt={`Foto ${i + 1}`} sx={{ width: '100%', height: 150, objectFit: 'cover', borderRadius: 2 }} />
+                <Box component="img" src={url} alt={`Foto ${i + 1}`} sx={{ width: '100%', height: 150, objectFit: 'cover', borderRadius: 1 }} />
               </Box>
               <IconButton size="small" aria-label={`Eliminar foto ${i + 1}`} onClick={() => onChange(value.filter((u) => u !== url))} sx={{ position: 'absolute', top: 6, right: 6, bgcolor: 'background.paper' }}>
                 <DeleteIcon fontSize="small" color="error" />
               </IconButton>
             </Box>
-          </Grid>
         ))}
-      </Grid>
+      </Box>
       {value.length < max ? (
         <Button component="label" variant="outlined" disabled={uploading} startIcon={uploading ? <CircularProgress size={18} /> : <CloudUploadIcon />}>
-          {uploading ? 'Subiendo...' : 'Agregar fotos'}
+          {uploading ? 'Subiendo…' : 'Agregar fotos'}
           <input
             hidden
             type="file"
@@ -69,7 +67,9 @@ export default function PhotosField({ value, onChange, max }: Props) {
           />
         </Button>
       ) : (
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant="body2" sx={{
+          color: "text.secondary"
+        }}>
           Llegaste al máximo de {max} foto{max > 1 ? 's' : ''}. Eliminá una para subir otra.
         </Typography>
       )}
