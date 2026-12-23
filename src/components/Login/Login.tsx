@@ -1,121 +1,56 @@
 import { useState, type FormEvent } from 'react';
 import { Navigate } from 'react-router-dom';
-import {
-  Alert, Avatar, Box, Button, CircularProgress, Grid, IconButton, InputAdornment, Link, Paper, Stack, TextField, Typography,
-} from '@mui/material';
-import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
-import SportsSoccerIcon from '@mui/icons-material/SportsSoccer';
-import Visibility from '@mui/icons-material/Visibility';
-import VisibilityOff from '@mui/icons-material/VisibilityOff';
-import { errorMessage, forgotPassword, login, type Session } from 'api';
+import { Alert, Box, Button, TextField, Typography } from '@mui/material';
+import { errorMessage, forgotPassword, login } from 'api';
 import { useAuth } from 'auth/AuthProvider';
 import { saveSession } from 'auth/session';
-import fondo from 'assets/img/login-img.jpg';
+import PasswordField from 'components/utils/PasswordField';
 import * as Routes from 'constants/routes';
 import { WHATSAPP_URL } from 'constants/support';
+import AuthPage from './AuthPage';
 
 export default function Login() {
   const { user } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [notice, setNotice] = useState<{ type: 'success' | 'error' | 'warning'; text: string }>();
+  const [notice, setNotice] = useState<{ severity: 'success' | 'error' | 'warning'; text: string }>();
 
   if (user) return <Navigate to={user.role === 'ADMIN' ? Routes.USUARIOS : Routes.COMPLEJOS} replace />;
 
-  const signIn = async (session: Promise<Session>) => {
+  const submit = async (event: FormEvent) => {
+    event.preventDefault();
     setBusy(true);
     setNotice(undefined);
     try {
-      saveSession(await session);
+      saveSession(await login(email, password));
     } catch (e) {
-      setNotice({ type: 'error', text: errorMessage(e) });
+      setNotice({ severity: 'error', text: errorMessage(e) });
       setBusy(false);
     }
   };
 
-  const submit = (event: FormEvent) => {
-    event.preventDefault();
-    void signIn(login(email, password));
-  };
-
   const recover = async () => {
-    if (!email) return setNotice({ type: 'warning', text: 'Escribí tu email en el campo de arriba primero.' });
+    if (!email) return setNotice({ severity: 'warning', text: 'Escribí tu email arriba y volvé a tocar el botón.' });
     try {
       await forgotPassword(email);
-      setNotice({ type: 'success', text: 'Si el email está registrado, te enviamos un enlace para definir una contraseña nueva.' });
+      setNotice({ severity: 'success', text: 'Si el email está registrado, te enviamos un enlace para definir una contraseña nueva.' });
     } catch (e) {
-      setNotice({ type: 'error', text: errorMessage(e) });
+      setNotice({ severity: 'error', text: errorMessage(e) });
     }
   };
 
   return (
-    <Grid container component="main" sx={{ minHeight: '100vh' }}>
-      <Grid
-        item
-        xs={false}
-        sm={4}
-        md={7}
-        sx={{
-          display: { xs: 'none', sm: 'flex' }, flexDirection: 'column', justifyContent: 'space-between', p: 5, color: '#fff',
-          backgroundImage: `linear-gradient(rgba(15,23,42,0.75), rgba(15,23,42,0.85)), url(${fondo})`,
-          backgroundSize: 'cover', backgroundPosition: 'center',
-        }}
-      >
-        <Stack direction="row" spacing={1.5} alignItems="center">
-          <Avatar sx={{ bgcolor: 'primary.main', color: 'primary.contrastText' }}>
-            <SportsSoccerIcon />
-          </Avatar>
-          <Typography variant="h5" fontWeight={800}>RentNow</Typography>
-        </Stack>
-        <Box>
-          <Typography variant="h3" fontWeight={800} sx={{ mb: 2 }}>Gestiona tus canchas y reservas deportivas</Typography>
-          <Typography variant="h6" fontWeight={400} color="grey.300">La plataforma líder para predios, clubes y complejos deportivos.</Typography>
-        </Box>
-        <Typography variant="body2" color="grey.400">© {new Date().getFullYear()} RentNow Web. Todos los derechos reservados.</Typography>
-      </Grid>
-      <Grid item xs={12} sm={8} md={5} component={Paper} elevation={6} square sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <Box sx={{ my: 8, mx: 4, width: '100%', maxWidth: 440, textAlign: 'center' }}>
-          <Avatar sx={{ mx: 'auto', mb: 1, bgcolor: 'primary.main', width: 52, height: 52 }}>
-            <LockOutlinedIcon />
-          </Avatar>
-          <Typography component="h1" variant="h5" fontWeight={700}>Iniciar Sesión</Typography>
-          <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5, mb: 3 }}>Accede a tu panel de administración de complejos</Typography>
-          <Box component="form" onSubmit={submit}>
-            <TextField margin="normal" required fullWidth type="email" label="Correo Electrónico" autoComplete="email" autoFocus value={email} onChange={(e) => setEmail(e.target.value)} />
-            <TextField
-              margin="normal"
-              required
-              fullWidth
-              label="Contraseña"
-              type={showPassword ? 'text' : 'password'}
-              autoComplete="current-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              InputProps={{
-                endAdornment: (
-                  <InputAdornment position="end">
-                    <IconButton aria-label="mostrar u ocultar" onClick={() => setShowPassword((v) => !v)} edge="end">
-                      {showPassword ? <Visibility /> : <VisibilityOff />}
-                    </IconButton>
-                  </InputAdornment>
-                ),
-              }}
-            />
-            {notice && <Alert severity={notice.type} sx={{ mt: 2, textAlign: 'left' }}>{notice.text}</Alert>}
-            <Button type="submit" fullWidth variant="contained" size="large" disabled={busy} sx={{ mt: 3 }}>
-              {busy ? <CircularProgress size={24} color="inherit" /> : 'Ingresar a RentNow'}
-            </Button>
-          </Box>
-          <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" spacing={1} sx={{ mt: 2 }}>
-            <Link component="button" type="button" variant="body2" underline="hover" onClick={recover}>¿Olvidaste tu contraseña?</Link>
-            {WHATSAPP_URL && (
-              <Link href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" variant="body2" underline="hover">Ayuda por WhatsApp</Link>
-            )}
-          </Stack>
-        </Box>
-      </Grid>
-    </Grid>
+    <AuthPage title="Ingresar">
+      <Typography sx={{ color: 'text.secondary' }}>Administrá tus canchas y reservas.</Typography>
+      {notice && <Alert severity={notice.severity} sx={{ mt: 2 }}>{notice.text}</Alert>}
+      <Box component="form" noValidate onSubmit={submit}>
+        <TextField margin="normal" fullWidth type="email" label="Email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+        <PasswordField label="Contraseña" value={password} onChange={setPassword} />
+        <Button type="submit" fullWidth variant="contained" disabled={busy} sx={{ mt: 2 }}>Ingresar</Button>
+      </Box>
+      <Button fullWidth onClick={recover} sx={{ mt: 1 }}>¿Olvidaste tu contraseña?</Button>
+      {WHATSAPP_URL && <Button fullWidth href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ayuda por WhatsApp</Button>}
+    </AuthPage>
   );
 }

@@ -1,64 +1,57 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Alert, Box, Button, Grid, InputAdornment, Paper, TextField, Typography } from '@mui/material';
-import AddIcon from '@mui/icons-material/Add';
-import SearchIcon from '@mui/icons-material/Search';
-import SportsSoccerIcon from '@mui/icons-material/SportsSoccer';
-import { getMyComplexes } from 'api';
+import { Link, Navigate, useLocation } from 'react-router-dom';
+import { Box, Button, Card, CardActionArea, Chip, Typography } from '@mui/material';
+import { getMyComplexes, type Complex } from 'api';
 import Loading from 'components/utils/Loading';
+import PageHeader from 'components/utils/PageHeader';
+import Thumb from 'components/utils/Thumb';
 import { useLoad } from 'components/utils/useLoad';
 import * as Routes from 'constants/routes';
-import CardComplejo from './CardComplejo';
+import { address } from 'utils/format';
+
+const agenda = (c: Complex) => `${Routes.COMPLEJOS}/${c.id}/agenda`;
 
 export default function Complejos() {
-  const { data: complexes, loading, error } = useLoad(getMyComplexes, []);
-  const [search, setSearch] = useState('');
+  const { data, loading, error } = useLoad(getMyComplexes, []);
+  const all = (useLocation().state as { all?: boolean } | null)?.all;
 
-  if (loading || error || !complexes) return <Loading error={error} />;
+  if (loading || error || !data) return <Loading error={error} />;
+  // Con un solo complejo la lista no aporta nada; desde el menú se la puede pedir igual.
+  if (data.length === 1 && data[0].enabled && !all) return <Navigate to={agenda(data[0])} replace />;
 
-  const term = search.trim().toLowerCase();
-  const filtered = complexes.filter((c) => [c.name, c.street, c.city].some((v) => v?.toLowerCase().includes(term)));
-  const newButton = (label: string) => (
-    <Button component={Link} to={Routes.REGISTRAR_COMPLEJO} variant="contained" startIcon={<AddIcon />}>
-      {label}
-    </Button>
-  );
-
-  if (!complexes.length) {
+  const create = <Button component={Link} to={Routes.REGISTRAR_COMPLEJO} variant="contained">Nuevo complejo</Button>;
+  if (!data.length) {
     return (
-      <Paper elevation={0} sx={{ p: 6, textAlign: 'center', border: '1px solid #E2E8F0', borderRadius: 3 }}>
-        <SportsSoccerIcon sx={{ fontSize: 64, color: 'primary.dark', mb: 2 }} />
-        <Typography variant="h5" sx={{ fontWeight: 700, mb: 1 }}>No tienes complejos registrados</Typography>
-        <Typography sx={{ color: '#64748B', mb: 3 }}>Registra tu primer complejo para cargar canchas y reservas.</Typography>
-        {newButton('Registrar mi primer complejo')}
-      </Paper>
+      <>
+        <PageHeader title="Registrá tu complejo" />
+        <Typography sx={{ mb: 2 }}>Cargá tus datos para empezar a recibir reservas.</Typography>
+        {create}
+      </>
     );
   }
 
   return (
-    <Box sx={{ pb: 8 }}>
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 2, mb: 3 }}>
-        <TextField
-          size="small"
-          placeholder="Buscar complejo por nombre o ciudad..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          sx={{ minWidth: 300 }}
-          InputProps={{ startAdornment: <InputAdornment position="start"><SearchIcon /></InputAdornment> }}
-        />
-        {newButton('Nuevo Complejo')}
+    <>
+      <PageHeader title="Mis complejos" action={create} />
+      <Box sx={{ display: 'grid', gap: 1.5, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' } }}>
+        {data.map((c) => {
+          const content = (
+            <>
+              <Thumb src={c.photos[0]} />
+              <Box sx={{ p: 2, minWidth: 0 }}>
+                <Typography variant="h3" component="h2">{c.name}</Typography>
+                <Typography variant="body2" sx={{ color: 'text.secondary' }}>{address(c)}</Typography>
+                {!c.enabled && <Chip size="small" color="warning" variant="outlined" label="Pendiente de habilitación" sx={{ mt: 1 }} />}
+              </Box>
+            </>
+          );
+          const row = { display: 'flex', alignItems: 'stretch', height: '100%' };
+          return (
+            <Card key={c.id}>
+              {c.enabled ? <CardActionArea component={Link} to={agenda(c)} sx={row}>{content}</CardActionArea> : <Box sx={row}>{content}</Box>}
+            </Card>
+          );
+        })}
       </Box>
-      {!filtered.length ? (
-        <Alert severity="info">No se encontraron complejos que coincidan con "<strong>{search}</strong>".</Alert>
-      ) : (
-        <Grid container spacing={3}>
-          {filtered.map((c) => (
-            <Grid item key={c.id} xs={12} sm={6} md={4}>
-              <CardComplejo complejo={c} />
-            </Grid>
-          ))}
-        </Grid>
-      )}
-    </Box>
+    </>
   );
 }

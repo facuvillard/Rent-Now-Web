@@ -3,8 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 import Agenda from 'components/App/Reservas/Agenda';
-import { dayWindow } from 'components/App/Reservas/shift';
-import { toDateInput, dateTime } from 'utils/format';
+import { toDateInput } from 'utils/format';
 import { booking, complex, renderAt, space } from './fixtures';
 import { API, server } from './server';
 
@@ -116,11 +115,17 @@ describe('agenda', () => {
     await waitFor(() => expect(status).toEqual({ status: 'CANCELADA', reason: 'Lluvia' }));
   });
 
-  it('corre la agenda cuando el complejo cierra después de medianoche', () => {
-    const late = { ...complex, schedules: { SATURDAY: { open: true, from: '09:00', to: '01:00' } } };
-    const view = dayWindow(late, '2099-01-10'); // sábado
-    expect(view.offset).toBe(1);
-    expect(dateTime(view.min.toISOString())).toBe('10/01/2099 08:00');
-    expect(dateTime(view.shift('2099-01-11T00:00:00').toISOString())).toBe('10/01/2099 23:00');
+  it('pone al final del día un turno que empieza pasada la medianoche', async () => {
+    const late = { ...booking, id: 'b2', clientName: 'Luz Díaz', startTime: '2099-01-11T00:00:00', endTime: '2099-01-11T01:30:00' };
+    open([late, { ...booking, startTime: '2099-01-10T18:00:00', endTime: '2099-01-10T19:30:00' }]);
+    await screen.findByText('Luz Díaz');
+    expect(screen.getAllByText(/^\d\d:\d\d$/).map((n) => n.textContent)).toEqual(['18:00', '20:00', '00:00']);
+  });
+
+  it('reserva tocando un horario libre de una cancha', async () => {
+    open();
+    await userEvent.click(await screen.findByRole('button', { name: '20:00 Libre, Cancha 1' }));
+    await waitFor(() => expect(screen.getByRole('combobox', { name: /Horario/ })).toHaveTextContent('20:00'));
+    expect(screen.getByRole('combobox', { name: 'Cancha' })).toHaveTextContent('Cancha 1');
   });
 });

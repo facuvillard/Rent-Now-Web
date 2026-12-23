@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { beforeEach, describe, expect, it } from 'vitest';
 import Users from 'components/Admin/Users/Users';
-import PhoneLayout from 'components/Layout/PhoneLayout';
+import Layout from 'components/Layout/Layout';
 import Agenda from 'components/App/Reservas/Agenda';
 import { agendaRows } from 'components/App/Reservas/rows';
 import { toDateInput } from 'utils/format';
@@ -114,10 +114,10 @@ describe('navegación y administración en el teléfono', () => {
   it('muestra el menú abajo y las opciones arriba', async () => {
     signIn();
     server.use(http.get(`${API}/auth/me`, () => HttpResponse.json(user)));
-    renderAt(<PhoneLayout title="Agenda">contenido</PhoneLayout>, { path: '/app/complejos/:id/agenda', route: '/app/complejos/c1/agenda' });
+    renderAt(<Layout>contenido</Layout>, { path: '/app/complejos/:id/agenda', route: '/app/complejos/c1/agenda' });
     const nav = screen.getByRole('navigation');
     for (const name of ['Agenda', 'Canchas', 'Mi complejo']) expect(within(nav).getByRole('link', { name })).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: 'Más opciones' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Mi cuenta' }));
     expect(screen.getByRole('menuitem', { name: 'Cerrar sesión' })).toBeInTheDocument();
   });
 
@@ -126,6 +126,6 @@ describe('navegación y administración en el teléfono', () => {
     renderAt(<Users />);
     expect(await screen.findByText('ana@test.com')).toBeInTheDocument();
     expect(screen.queryByRole('table')).not.toBeInTheDocument();
-    expect(screen.getByRole('checkbox', { name: 'Habilitar a Ana Pérez' })).toBeInTheDocument();
+    expect(screen.getByRole('switch', { name: 'Habilitar a Ana Pérez' })).toBeInTheDocument();
   });
 });

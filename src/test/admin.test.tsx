@@ -23,11 +23,11 @@ describe('usuarios', () => {
       }),
     );
     open();
-    await userEvent.click(screen.getByRole('button', { name: 'Agregar Usuario' }));
-    await userEvent.type(screen.getByRole('textbox', { name: 'Nombres' }), 'Luz');
-    await userEvent.type(screen.getByRole('textbox', { name: 'Apellidos' }), 'Díaz');
+    await userEvent.click(screen.getByRole('button', { name: 'Nuevo usuario' }));
+    await userEvent.type(screen.getByRole('textbox', { name: 'Nombre' }), 'Luz');
+    await userEvent.type(screen.getByRole('textbox', { name: 'Apellido' }), 'Díaz');
     await userEvent.type(screen.getByRole('textbox', { name: 'Email' }), 'luz@test.com');
-    await userEvent.click(screen.getByRole('button', { name: 'Crear Usuario' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Crear usuario' }));
     expect(await screen.findByText(/enlace para definir su contraseña/)).toBeInTheDocument();
     expect(body).toMatchObject({ email: 'luz@test.com', role: 'OWNER' });
     expect(body).not.toHaveProperty('password');
@@ -42,7 +42,7 @@ describe('usuarios', () => {
       }),
     );
     open();
-    const toggle = await screen.findByRole('checkbox', { name: 'Habilitar a Ana Pérez' });
+    const toggle = await screen.findByRole('switch', { name: 'Habilitar a Ana Pérez' });
     await userEvent.click(toggle);
     await waitFor(() => expect(toggle).not.toBeChecked());
     expect(body).toEqual({ enabled: false });
@@ -56,7 +56,7 @@ describe('habilitación de complejos', () => {
       http.patch(`${API}/complexes/c1/enabled`, () => HttpResponse.json({ message: 'No se pudo' }, { status: 500 })),
     );
     renderAt(<AdminComplejos />);
-    const toggle = await screen.findByRole('checkbox', { name: 'Habilitar El Potrero' });
+    const toggle = await screen.findByRole('switch', { name: 'Habilitar El Potrero' });
     await userEvent.click(toggle);
     await userEvent.click(screen.getByRole('button', { name: 'Confirmar' }));
     expect(await screen.findByText('No se pudo')).toBeInTheDocument();

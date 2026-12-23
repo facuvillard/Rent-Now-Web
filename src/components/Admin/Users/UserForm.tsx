@@ -1,8 +1,10 @@
 import { useState, type FormEvent } from 'react';
-import { Alert, Box, Button, Grid, MenuItem, Stack, TextField } from '@mui/material';
+import { Alert, Box, Button, DialogActions, DialogContent, MenuItem, TextField } from '@mui/material';
 import { createUser, errorMessage, type Role } from 'api';
+import { dialogForm } from 'components/utils/Dialog/Dialog';
+import { Fields } from 'components/utils/FormCard';
 
-export const ROLES: Record<Role, string> = { ADMIN: 'Administrador de Plataforma', OWNER: 'Administrador de Complejo', CLIENT: 'Cliente' };
+export const ROLES: Record<Role, string> = { ADMIN: 'Administrador', OWNER: 'Dueño de complejo', CLIENT: 'Cliente' };
 
 interface Props {
   onSaved: (message: string) => void;
@@ -32,31 +34,27 @@ export default function UserForm({ onSaved, onCancel }: Props) {
   };
 
   const field = (key: 'firstName' | 'lastName' | 'email' | 'phone', label: string) => (
-    <Grid item xs={12} sm={6}>
-      <TextField fullWidth label={label} value={value[key]} onChange={(e) => setValue((v) => ({ ...v, [key]: e.target.value }))} />
-    </Grid>
+    <TextField fullWidth label={label} value={value[key]} onChange={(e) => setValue((v) => ({ ...v, [key]: e.target.value }))} />
   );
 
   return (
-    <Box component="form" noValidate onSubmit={submit}>
-      <Grid container spacing={2}>
-        {field('firstName', 'Nombres')}
-        {field('lastName', 'Apellidos')}
-        {field('email', 'Email')}
-        <Grid item xs={12} sm={6}>
+    <Box component="form" noValidate onSubmit={submit} sx={dialogForm}>
+      <DialogContent>
+        <Fields>
+          {field('firstName', 'Nombre')}
+          {field('lastName', 'Apellido')}
+          {field('email', 'Email')}
+          {field('phone', 'Teléfono (opcional)')}
           <TextField select fullWidth label="Rol" value={value.role} onChange={(e) => setValue((v) => ({ ...v, role: e.target.value as Role }))}>
-            {Object.entries(ROLES).map(([role, label]) => (
-              <MenuItem key={role} value={role}>{label}</MenuItem>
-            ))}
+            {Object.entries(ROLES).map(([role, label]) => <MenuItem key={role} value={role}>{label}</MenuItem>)}
           </TextField>
-        </Grid>
-        {field('phone', 'Teléfono')}
-      </Grid>
-      {error && <Alert severity="error" sx={{ mt: 2 }}>{error}</Alert>}
-      <Stack className="dialog-actions" direction="row" spacing={2} justifyContent="flex-end" mt={2}>
-        <Button color="inherit" onClick={onCancel}>Cancelar</Button>
-        <Button type="submit" variant="contained" disabled={busy}>Crear Usuario</Button>
-      </Stack>
+        </Fields>
+        {error && <Alert severity="error" sx={{ mt: 2 }}>{error}</Alert>}
+      </DialogContent>
+      <DialogActions>
+        <Button onClick={onCancel}>Volver</Button>
+        <Button type="submit" variant="contained" disabled={busy}>Crear usuario</Button>
+      </DialogActions>
     </Box>
   );
 }

@@ -1,18 +1,17 @@
 import { useCallback, useState } from 'react';
+import { Alert, Snackbar } from '@mui/material';
 import { errorMessage } from 'api';
-import AlertCustom from './AlertCustom/AlertCustom';
-
-type Severity = 'success' | 'error' | 'warning' | 'info';
 
 /** Aviso flotante: `node` se dibuja una vez en la pantalla. */
 export function useAlert() {
-  const [state, setState] = useState({ open: false, type: 'info' as Severity, text: '' });
-  const show = useCallback((type: Severity, text: string) => setState({ open: true, type, text }), []);
-  const success = useCallback((text: string) => show('success', text), [show]);
-  const warn = useCallback((text: string) => show('warning', text), [show]);
-  const fail = useCallback((e: unknown) => show('error', typeof e === 'string' ? e : errorMessage(e)), [show]);
+  const [state, setState] = useState({ open: false, severity: 'success' as 'success' | 'error', text: '' });
+  const success = useCallback((text: string) => setState({ open: true, severity: 'success', text }), []);
+  const fail = useCallback((e: unknown) => setState({ open: true, severity: 'error', text: errorMessage(e) }), []);
+  const close = () => setState((s) => ({ ...s, open: false }));
   const node = (
-    <AlertCustom open={state.open} type={state.type} text={state.text} duration={6000} setOpen={(open) => setState((s) => ({ ...s, open }))} />
+    <Snackbar anchorOrigin={{ vertical: 'top', horizontal: 'center' }} open={state.open} autoHideDuration={6000} onClose={(_, reason) => reason !== 'clickaway' && close()}>
+      <Alert variant="filled" severity={state.severity} onClose={close}>{state.text}</Alert>
+    </Snackbar>
   );
-  return { success, warn, fail, node };
+  return { success, fail, node };
 }

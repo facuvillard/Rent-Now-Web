@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Alert, Box, Button, Checkbox, FormControlLabel, Stack, TextField, Typography } from '@mui/material';
+import { Alert, Button, Checkbox, DialogActions, DialogContent, FormControlLabel, Link, TextField, Typography } from '@mui/material';
 import { cancelBooking, errorMessage, setBookingPaid, type Booking } from 'api';
-import { dateTime, money, time } from 'utils/format';
+import { money, shortDate, time } from 'utils/format';
 
 interface Props {
   booking: Booking;
@@ -39,28 +39,23 @@ export default function BookingDetail({ booking, onClose, onChanged }: Props) {
       },
     );
 
-  const rows = [
-    ['Cancha', booking.spaceName],
-    ['Turno', `${dateTime(booking.startTime)} a ${time(booking.endTime)}`],
-    ['Nombre', booking.clientName],
-    ['Teléfono', booking.clientPhone || '-'],
-    ['Monto', money(booking.amount)],
-    ['Origen', `${booking.appBooking ? 'App' : 'Mostrador'}${booking.seriesId ? ' · turno fijo' : ''}`],
-  ];
-
   return (
-    <Box>
-      {rows.map(([label, value]) => (
-        <Typography key={label}><strong>{label}:</strong> {value}</Typography>
-      ))}
-      <FormControlLabel control={<Checkbox checked={paid} disabled={busy} onChange={togglePaid} />} label="Pagado" />
-      {cancelling && (
-        <TextField fullWidth label="Motivo (opcional)" value={reason} onChange={(e) => setReason(e.target.value)} sx={{ mt: 1 }} />
-      )}
-      {error && <Alert severity="error" sx={{ mt: 2 }}>{error}</Alert>}
-      <Stack className="dialog-actions" direction="row" spacing={2} justifyContent="flex-end" mt={2}>
-        <Button color="inherit" onClick={onClose}>Volver</Button>
-        {cancelling ? (
+    <>
+      <DialogContent>
+        <Typography>{booking.spaceName}</Typography>
+        <Typography>{shortDate(booking.startTime)}, de {time(booking.startTime)} a {time(booking.endTime)}</Typography>
+        {booking.clientPhone && <Typography>Tel. <Link href={`tel:${booking.clientPhone}`}>{booking.clientPhone}</Link></Typography>}
+        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+          {booking.appBooking ? 'Reservó desde la web' : 'Cargada en el mostrador'}{booking.seriesId ? ' · turno fijo' : ''}
+        </Typography>
+        <Typography variant="h1" component="p" sx={{ mt: 1.5 }}>{money(booking.amount)}</Typography>
+        <FormControlLabel control={<Checkbox checked={paid} disabled={busy} onChange={togglePaid} />} label="Pagado" />
+        {cancelling && <TextField fullWidth label="Motivo (opcional)" value={reason} onChange={(e) => setReason(e.target.value)} sx={{ mt: 1 }} />}
+        {error && <Alert severity="error" sx={{ mt: 2 }}>{error}</Alert>}
+      </DialogContent>
+      {cancelling ? (
+        <DialogActions>
+          <Button onClick={() => setCancelling(false)}>No cancelar</Button>
           <Button
             variant="contained"
             color="error"
@@ -69,10 +64,13 @@ export default function BookingDetail({ booking, onClose, onChanged }: Props) {
           >
             Confirmar cancelación
           </Button>
-        ) : (
+        </DialogActions>
+      ) : (
+        <DialogActions>
           <Button color="error" onClick={() => setCancelling(true)}>Cancelar reserva</Button>
-        )}
-      </Stack>
-    </Box>
+          <Button variant="outlined" onClick={onClose}>Volver</Button>
+        </DialogActions>
+      )}
+    </>
   );
 }

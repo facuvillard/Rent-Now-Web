@@ -1,30 +1,24 @@
 import { useState } from 'react';
-import { Box, Button, IconButton, Stack, Switch, Tooltip, Typography } from '@mui/material';
-import VisibilityIcon from '@mui/icons-material/Visibility';
+import { Box, Button, DialogActions, DialogContent, Switch, Typography } from '@mui/material';
 import { getAllComplexes, setComplexEnabled, type Complex } from 'api';
 import DataTable from 'components/utils/DataTable/DataTable';
 import Modal from 'components/utils/Dialog/Dialog';
 import { useAlert } from 'components/utils/useAlert';
 import { useLoad } from 'components/utils/useLoad';
+import { sportName } from 'constants/spaces';
 import { address } from 'utils/format';
 
 function Detail({ complex: c }: { complex: Complex }) {
-  const rows = [
-    ['Dirección', address(c)], ['Provincia', c.province], ['Teléfono', c.phone], ['Deportes', c.spaceTypes.join(', ')],
-  ];
+  const lines = [address(c), c.province, c.phone && `Tel. ${c.phone}`, c.spaceTypes.map(sportName).join(', ')];
   return (
-    <Stack spacing={2}>
-      <Box>
-        {rows.map(([label, value]) => (
-          <Typography key={label} variant="body2"><strong>{label}:</strong> {value || '-'}</Typography>
-        ))}
-      </Box>
-      <Box display="flex" flexWrap="wrap" gap={1}>
+    <DialogContent>
+      {lines.filter(Boolean).map((line) => <Typography key={line}>{line}</Typography>)}
+      <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))', gap: 1, mt: 2 }}>
         {c.photos.map((url, i) => (
-          <Box component="img" key={url} src={url} alt={`Foto ${i + 1}`} sx={{ width: 180, height: 130, objectFit: 'cover', borderRadius: 2 }} />
+          <Box component="img" key={url} src={url} alt={`Foto ${i + 1}`} sx={{ width: '100%', height: 120, objectFit: 'cover', borderRadius: 1 }} />
         ))}
       </Box>
-    </Stack>
+    </DialogContent>
   );
 }
 
@@ -52,44 +46,36 @@ export default function AdminComplejos() {
   };
 
   return (
-    <Box sx={{ py: 2 }}>
+    <>
       <DataTable
-        title="Gestión de Complejos Deportivos"
+        title="Complejos"
         rows={data}
         loading={loading}
         error={error}
         rowKey={(c) => c.id}
         columns={[
-          { title: 'NOMBRE', value: (c) => c.name },
-          { title: 'CIUDAD', value: (c) => [c.city, c.province].filter(Boolean).join(', ') || '-' },
-          { title: 'TELÉFONO', value: (c) => c.phone || '-' },
+          { title: 'Nombre', value: (c) => c.name },
+          { title: 'Ciudad', value: (c) => [c.city, c.province].filter(Boolean).join(', ') || '-' },
+          { title: 'Teléfono', value: (c) => c.phone || '-' },
           {
-            title: 'HABILITADO',
-            value: (c) => (c.enabled ? 'ACTIVO' : 'INACTIVO'),
-            render: (c) => <Switch checked={c.enabled} onChange={() => setToggling(c)} inputProps={{ 'aria-label': `Habilitar ${c.name}` }} />,
+            title: 'Habilitado',
+            value: (c) => (c.enabled ? 'Sí' : 'No'),
+            render: (c) => <Switch checked={c.enabled} onChange={() => setToggling(c)} slotProps={{ input: { 'aria-label': `Habilitar ${c.name}` } }} />,
           },
         ]}
-        actions={(c) => (
-          <Tooltip title="Ver detalles del complejo">
-            <IconButton size="small" aria-label={`Ver ${c.name}`} onClick={() => setViewing(c)}>
-              <VisibilityIcon fontSize="small" />
-            </IconButton>
-          </Tooltip>
-        )}
+        actions={(c) => <Button aria-label={`Ver ${c.name}`} onClick={() => setViewing(c)}>Ver</Button>}
       />
-      <Modal title={viewing?.name ?? ''} open={!!viewing} setOpen={() => setViewing(undefined)} size="md">
+      <Modal title={viewing?.name ?? ''} open={!!viewing} onClose={() => setViewing(undefined)}>
         {viewing && <Detail complex={viewing} />}
       </Modal>
-      <Modal title={`¿${toggling?.enabled ? 'Deshabilitar' : 'Habilitar'} "${toggling?.name ?? ''}"?`} open={!!toggling} setOpen={() => setToggling(undefined)}>
-        <Typography mb={3}>
-          {toggling?.enabled ? 'No va a aparecer en las búsquedas ni recibir reservas.' : 'Va a poder operar y recibir reservas.'}
-        </Typography>
-        <Stack direction="row" spacing={2} justifyContent="flex-end">
-          <Button color="inherit" onClick={() => setToggling(undefined)}>Cancelar</Button>
+      <Modal title={`¿${toggling?.enabled ? 'Deshabilitar' : 'Habilitar'} ${toggling?.name ?? ''}?`} open={!!toggling} onClose={() => setToggling(undefined)}>
+        <DialogContent>{toggling?.enabled ? 'No va a aparecer en las búsquedas ni recibir reservas.' : 'Va a aparecer en la web y recibir reservas.'}</DialogContent>
+        <DialogActions>
+          <Button onClick={() => setToggling(undefined)}>Volver</Button>
           <Button variant="contained" disabled={busy} onClick={confirm}>Confirmar</Button>
-        </Stack>
+        </DialogActions>
       </Modal>
       {alert.node}
-    </Box>
+    </>
   );
 }

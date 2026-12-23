@@ -52,9 +52,9 @@ describe('complejo', () => {
     await userEvent.type(screen.getByRole('combobox', { name: /Ciudad/ }), 'Córdoba');
     await userEvent.type(screen.getByRole('textbox', { name: /Calle/ }), 'Colón');
     await userEvent.type(screen.getByRole('textbox', { name: /Número/ }), '10');
-    await userEvent.click(screen.getByRole('checkbox', { name: 'Abre Lunes' }));
+    await userEvent.click(screen.getByRole('switch', { name: 'Abre Lunes' }));
     await userEvent.click(screen.getByRole('button', { name: 'Registrar complejo' }));
-    expect(await screen.findByText(/Deshabilitado/)).toBeInTheDocument();
+    expect(await screen.findByText(/pendiente de habilitación/)).toBeInTheDocument();
     expect(body).toMatchObject({
       name: 'El Potrero', phone: '3511234567', province: 'Córdoba', city: 'Córdoba', street: 'Colón', number: '10',
       schedules: { MONDAY: { open: false }, TUESDAY: { open: true, from: '08:00', to: '23:00' } },
@@ -89,11 +89,11 @@ describe('canchas', () => {
     );
     renderAt(<RegisterEspacio />, route);
     await userEvent.type(screen.getByRole('textbox', { name: /Nombre/ }), 'Cancha 2');
-    await choose(/Deporte/, 'Cancha Paddle');
+    await choose(/Deporte/, 'Pádel');
     await userEvent.type(screen.getByRole('spinbutton', { name: /Precio/ }), '1500');
     await choose(/Duración/, '90 minutos');
-    await userEvent.click(screen.getByRole('button', { name: 'Registrar cancha' }));
-    await waitFor(() => expect(body).toMatchObject({ complexId: 'c1', name: 'Cancha 2', price: 1500, turnMinutes: 90 }));
+    await userEvent.click(screen.getByRole('button', { name: 'Crear cancha' }));
+    await waitFor(() => expect(body).toMatchObject({ complexId: 'c1', name: 'Cancha 2', spaceType: 'Cancha Paddle', price: 1500, turnMinutes: 90 }));
   });
 
   it('edita una cancha', async () => {
@@ -109,7 +109,7 @@ describe('canchas', () => {
     const price = await screen.findByRole('spinbutton', { name: /Precio/ });
     await userEvent.clear(price);
     await userEvent.type(price, '2000');
-    await userEvent.click(screen.getByRole('button', { name: 'Actualizar Datos' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Guardar cambios' }));
     expect(await screen.findByText('Cancha actualizada')).toBeInTheDocument();
     expect(body).toMatchObject({ name: 'Cancha 1', price: 2000, turnMinutes: 90 });
   });
@@ -125,7 +125,7 @@ describe('canchas', () => {
     );
     renderAt(<Espacios />, route);
     await userEvent.click(await screen.findByRole('button', { name: 'Eliminar' }));
-    await userEvent.click(screen.getByRole('button', { name: 'Sí, Eliminar' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Sí, eliminar' }));
     expect(await screen.findByText(/No hay canchas/)).toBeInTheDocument();
   });
 });
