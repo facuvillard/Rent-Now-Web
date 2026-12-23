@@ -5,8 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc",
+    "api:sync": "cp ${API_REPO:-../rent-now-api}/openapi.json openapi.json && openapi-typescript openapi.json -o src/api/generated/schema.d.ts"
   },
   "dependencies": {
     "@casl/ability": "^6.7.1",
@@ -22,19 +25,29 @@
     "@react-google-maps/api": "^2.19.3",
     "clsx": "^2.1.1",
     "date-fns": "^2.30.0",
-    "firebase": "^10.13.1",
     "formik": "^2.4.6",
-    "geofire-common": "^6.0.0",
-    "moment": "^2.30.1",
+    "openapi-fetch": "^0.17.0",
     "react": "^18.3.1",
     "react-big-calendar": "^1.13.0",
-    "react-datepicker": "^7.3.0",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.26.2",
     "yup": "^1.4.0"
   },
   "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/google.maps": "^3.67.1",
+    "@types/react": "^18.3.33",
+    "@types/react-big-calendar": "^1.16.3",
+    "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "^4.3.1",
-    "vite": "^5.4.3"
+    "jsdom": "^25.0.1",
+    "msw": "^2.15.0",
+    "openapi-typescript": "^7.13.0",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.3",
+    "vitest": "^2.1.9"
   }
 }
