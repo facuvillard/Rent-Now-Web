@@ -11,7 +11,7 @@ export type Session = { token: string; user: User };
 export type DaySchedule = Res<S['DaySchedule'], 'from' | 'to'>;
 export type Weekday = 'MONDAY' | 'TUESDAY' | 'WEDNESDAY' | 'THURSDAY' | 'FRIDAY' | 'SATURDAY' | 'SUNDAY';
 export type Complex = Omit<
-  Res<S['ComplexResponse'], 'phone' | 'province' | 'city' | 'neighborhood' | 'street' | 'number'>,
+  Res<S['ComplexResponse'], 'phone' | 'province' | 'city' | 'neighborhood' | 'street' | 'number' | 'latitude' | 'longitude'>,
   'schedules'
 > & { schedules: Partial<Record<Weekday, DaySchedule>> };
 export type Space = Res<S['SpaceResponse']>;

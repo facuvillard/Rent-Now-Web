@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import { Alert, Box, Button, Grid, Paper, TextField, Typography } from '@mui/material';
 import { createComplex, errorMessage, getComplex, updateComplex, type Complex, type ComplexInput } from 'api';
 import Loading from 'components/utils/Loading';
+import LocationPicker from 'components/utils/LocationPicker';
 import LocationFields from 'components/utils/LocationFields';
 import PhotosField from 'components/utils/PhotosField';
 import WeeklyScheduleEditor, { defaultSchedules } from 'components/utils/Schedule/WeeklyScheduleEditor';
@@ -18,6 +19,7 @@ function initial(complex?: Complex) {
     name: text('name'), phone: text('phone'), province: text('province'), city: text('city'),
     neighborhood: text('neighborhood'), street: text('street'), number: text('number'),
     photos: complex?.photos ?? [], schedules: defaultSchedules(complex?.schedules),
+    latitude: complex?.latitude ?? undefined, longitude: complex?.longitude ?? undefined,
   };
 }
 
@@ -72,6 +74,12 @@ function ComplexForm({ complex, submitLabel, onSubmit }: { complex?: Complex; su
           <Grid item xs={6} sm={3}><TextField {...field('number', 'Número')} /></Grid>
           <Grid item xs={6} sm={4}><TextField {...field('neighborhood', 'Barrio', false)} /></Grid>
         </Grid>
+        {heading('Ubicación en el mapa (opcional)')}
+        <Typography variant="body2" color="text.secondary" mb={1}>Tocá el mapa para marcar dónde está el complejo.</Typography>
+        <LocationPicker
+          value={value.latitude != null && value.longitude != null ? { latitude: value.latitude, longitude: value.longitude } : undefined}
+          onChange={change}
+        />
         {heading('Horarios')}
         <WeeklyScheduleEditor value={value.schedules} onChange={(schedules) => change({ schedules })} />
         {heading('Fotos')}

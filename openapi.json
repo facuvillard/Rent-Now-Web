@@ -1091,6 +1091,22 @@
           "city" : {
             "type" : "string"
           },
+          "latitude" : {
+            "maximum" : 90,
+            "exclusiveMaximum" : false,
+            "minimum" : -90,
+            "exclusiveMinimum" : false,
+            "type" : "number",
+            "format" : "double"
+          },
+          "longitude" : {
+            "maximum" : 180,
+            "exclusiveMaximum" : false,
+            "minimum" : -180,
+            "exclusiveMinimum" : false,
+            "type" : "number",
+            "format" : "double"
+          },
           "name" : {
             "maxLength" : 80,
             "minLength" : 3,
@@ -1137,6 +1153,14 @@
           "id" : {
             "type" : "string",
             "format" : "uuid"
+          },
+          "latitude" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "longitude" : {
+            "type" : "number",
+            "format" : "double"
           },
           "name" : {
             "type" : "string"

@@ -26,6 +26,7 @@ La app queda en `http://localhost:3000` (tiene que estar en `CORS_ORIGINS` de la
 | Variable | Para qué |
 | --- | --- |
 | `VITE_API_URL` | URL de la API, con `/api` |
+| `VITE_MAP_TILES_URL` | Teselas del mapa; por defecto, OpenStreetMap ([solo poco tráfico](https://operations.osmfoundation.org/policies/tiles/)) |
 | `VITE_SUPPORT_WHATSAPP` | Número para el link de soporte (opcional) |
 
 ## Comandos

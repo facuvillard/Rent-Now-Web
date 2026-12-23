@@ -453,6 +453,10 @@ export interface components {
         };
         ComplexInput: {
             city?: string;
+            /** Format: double */
+            latitude?: number;
+            /** Format: double */
+            longitude?: number;
             name?: string;
             neighborhood?: string;
             number?: string;
@@ -469,6 +473,10 @@ export interface components {
             enabled?: boolean;
             /** Format: uuid */
             id?: string;
+            /** Format: double */
+            latitude?: number;
+            /** Format: double */
+            longitude?: number;
             name?: string;
             neighborhood?: string;
             number?: string;
