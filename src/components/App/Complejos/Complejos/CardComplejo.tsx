@@ -36,7 +36,7 @@ const CardComplejo = ({ complejo }: { complejo: Complex }) => {
     >
       <CardActionArea
         component={isEnabled ? Link : 'div'}
-        to={isEnabled ? `/app/complejos/${complejo.id}` : ''}
+        to={isEnabled ? `/app/complejos/${complejo.id}/agenda` : ''}
         disabled={!isEnabled}
         sx={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}
       >

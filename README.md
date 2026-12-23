@@ -5,9 +5,9 @@ Todos los datos salen de [rent-now-api](https://github.com/facuvillard/rent-now-
 
 ## Qué hace
 
-- **Dueño de complejo:** alta y edición de complejos y espacios, calendario, reservas de mostrador y turnos fijos,
-  aprobación de reservas de la app, cobros, panel del día, reporte de concurrencia y valoraciones.
-- **Administrador de la plataforma:** usuarios, habilitación de complejos y ranking de uso.
+- **Dueño de complejo:** tres pantallas. **Agenda** (un día, una columna por cancha: reservar, turno fijo, cancelar y
+  marcar pago), **Canchas** y **Mi complejo**.
+- **Administrador de la plataforma:** crear y habilitar usuarios, y habilitar complejos.
 
 Una cuenta de cliente puede iniciar sesión pero no accede al panel.
 
@@ -21,13 +21,12 @@ npm install
 npm run dev
 ```
 
-La app queda en `http://localhost:3000` (tiene que estar en `CORS_ALLOWED_ORIGINS` de la API).
+La app queda en `http://localhost:3000` (tiene que estar en `CORS_ORIGINS` de la API).
 
 | Variable | Para qué |
 | --- | --- |
 | `VITE_API_URL` | URL de la API, con `/api` |
-| `VITE_GOOGLE_CLIENT_ID` | Ingreso con Google (opcional) |
-| `VITE_GOOGLE_MAPS_KEY` | Mapas (opcional) |
+| `VITE_SUPPORT_WHATSAPP` | Número para el link de soporte (opcional) |
 
 ## Comandos
 
@@ -54,7 +53,7 @@ Las variables se incrustan al compilar: si las cambiás, hay que volver a constr
 src/
   api/         cliente HTTP y tipos generados
   auth/        sesión y permisos (CASL)
-  components/  pantallas (App: dueño, Admin: plataforma, Landing, Login) y componentes comunes
+  components/  pantallas (App: dueño, Admin: plataforma, Login) y componentes comunes
   constants/   rutas y listas fijas
   test/        tests
 ```

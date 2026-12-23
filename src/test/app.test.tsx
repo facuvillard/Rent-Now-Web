@@ -15,13 +15,17 @@ const go = (path: string) => {
 
 beforeEach(() => {
   server.use(
-    http.get(`${API}/notifications`, () => HttpResponse.json([])),
     http.get(`${API}/complexes/my-complexes`, () => HttpResponse.json([complex])),
     http.get(`${API}/users`, () => HttpResponse.json([user])),
   );
 });
 
 describe('sesión y permisos', () => {
+  it('la raíz lleva al ingreso', async () => {
+    go('/');
+    expect(await screen.findByRole('heading', { name: 'Iniciar Sesión' })).toBeInTheDocument();
+  });
+
   it('manda a ingresar si no hay sesión', async () => {
     go('/app/complejos');
     expect(await screen.findByRole('heading', { name: 'Iniciar Sesión' })).toBeInTheDocument();

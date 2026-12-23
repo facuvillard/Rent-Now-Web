@@ -31,7 +31,7 @@ export default function WeeklyScheduleEditor({ value, onChange }: { value: Sched
         {WEEKDAYS.map((day) => {
           const item = value[day];
           return (
-            <Grid item xs={12} sm={6} md={3} key={day}>
+            <Grid item xs={12} lg={4} key={day}>
               <Paper elevation={0} sx={{ p: 2, border: '1px solid #E2E8F0', borderRadius: 2 }}>
                 <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>

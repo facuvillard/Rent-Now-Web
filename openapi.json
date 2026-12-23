@@ -32,64 +32,6 @@
         "tags" : [ "complex-controller" ]
       }
     },
-    "/api/admin/reports/ranking" : {
-      "get" : {
-        "operationId" : "ranking",
-        "parameters" : [ {
-          "in" : "query",
-          "name" : "date",
-          "required" : true,
-          "schema" : {
-            "type" : "string",
-            "format" : "date"
-          }
-        } ],
-        "responses" : {
-          "200" : {
-            "content" : {
-              "*/*" : {
-                "schema" : {
-                  "type" : "array",
-                  "items" : {
-                    "$ref" : "#/components/schemas/RankingEntry"
-                  }
-                }
-              }
-            },
-            "description" : "OK"
-          }
-        },
-        "tags" : [ "report-controller" ]
-      }
-    },
-    "/api/auth/google" : {
-      "post" : {
-        "operationId" : "google",
-        "requestBody" : {
-          "content" : {
-            "application/json" : {
-              "schema" : {
-                "$ref" : "#/components/schemas/Google"
-              }
-            }
-          },
-          "required" : true
-        },
-        "responses" : {
-          "200" : {
-            "content" : {
-              "*/*" : {
-                "schema" : {
-                  "$ref" : "#/components/schemas/Session"
-                }
-              }
-            },
-            "description" : "OK"
-          }
-        },
-        "tags" : [ "auth-controller" ]
-      }
-    },
     "/api/auth/login" : {
       "post" : {
         "operationId" : "login",
@@ -121,32 +63,6 @@
     "/api/auth/me" : {
       "get" : {
         "operationId" : "me",
-        "responses" : {
-          "200" : {
-            "content" : {
-              "*/*" : {
-                "schema" : {
-                  "$ref" : "#/components/schemas/UserResponse"
-                }
-              }
-            },
-            "description" : "OK"
-          }
-        },
-        "tags" : [ "auth-controller" ]
-      },
-      "put" : {
-        "operationId" : "update_1",
-        "requestBody" : {
-          "content" : {
-            "application/json" : {
-              "schema" : {
-                "$ref" : "#/components/schemas/ProfileUpdate"
-              }
-            }
-          },
-          "required" : true
-        },
         "responses" : {
           "200" : {
             "content" : {
@@ -307,7 +223,7 @@
           "required" : false,
           "schema" : {
             "type" : "string",
-            "enum" : [ "CREADA", "CONFIRMADA", "EN_CURSO", "FINALIZADA", "CANCELADA", "SIN_CONCURRENCIA" ]
+            "enum" : [ "CONFIRMADA", "CANCELADA" ]
           }
         }, {
           "in" : "query",
@@ -494,13 +410,6 @@
         "operationId" : "search",
         "parameters" : [ {
           "in" : "query",
-          "name" : "province",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        }, {
-          "in" : "query",
           "name" : "city",
           "required" : false,
           "schema" : {
@@ -579,53 +488,6 @@
         "tags" : [ "complex-controller" ]
       }
     },
-    "/api/complexes/nearby" : {
-      "get" : {
-        "operationId" : "nearby",
-        "parameters" : [ {
-          "in" : "query",
-          "name" : "lat",
-          "required" : true,
-          "schema" : {
-            "type" : "number",
-            "format" : "double"
-          }
-        }, {
-          "in" : "query",
-          "name" : "lng",
-          "required" : true,
-          "schema" : {
-            "type" : "number",
-            "format" : "double"
-          }
-        }, {
-          "in" : "query",
-          "name" : "radius",
-          "required" : false,
-          "schema" : {
-            "type" : "number",
-            "format" : "double",
-            "default" : 25000.0
-          }
-        } ],
-        "responses" : {
-          "200" : {
-            "content" : {
-              "*/*" : {
-                "schema" : {
-                  "type" : "array",
-                  "items" : {
-                    "$ref" : "#/components/schemas/ComplexResponse"
-                  }
-                }
-              }
-            },
-            "description" : "OK"
-          }
-        },
-        "tags" : [ "complex-controller" ]
-      }
-    },
     "/api/complexes/{id}" : {
       "delete" : {
         "operationId" : "delete_3",
@@ -671,7 +533,7 @@
         "tags" : [ "complex-controller" ]
       },
       "patch" : {
-        "operationId" : "update_3",
+        "operationId" : "update_2",
         "parameters" : [ {
           "in" : "path",
           "name" : "id",
@@ -701,108 +563,6 @@
               }
             },
             "description" : "OK"
-          }
-        },
-        "tags" : [ "complex-controller" ]
-      }
-    },
-    "/api/complexes/{id}/clients" : {
-      "get" : {
-        "operationId" : "clients",
-        "parameters" : [ {
-          "in" : "path",
-          "name" : "id",
-          "required" : true,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "phone",
-          "required" : false,
-          "schema" : {
-            "type" : "string"
-          }
-        } ],
-        "responses" : {
-          "200" : {
-            "content" : {
-              "*/*" : {
-                "schema" : {
-                  "type" : "array",
-                  "items" : {
-                    "$ref" : "#/components/schemas/ClientResponse"
-                  }
-                }
-              }
-            },
-            "description" : "OK"
-          }
-        },
-        "tags" : [ "complex-controller" ]
-      },
-      "post" : {
-        "operationId" : "addClient",
-        "parameters" : [ {
-          "in" : "path",
-          "name" : "id",
-          "required" : true,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        } ],
-        "requestBody" : {
-          "content" : {
-            "application/json" : {
-              "schema" : {
-                "$ref" : "#/components/schemas/ClientInput"
-              }
-            }
-          },
-          "required" : true
-        },
-        "responses" : {
-          "200" : {
-            "content" : {
-              "*/*" : {
-                "schema" : {
-                  "$ref" : "#/components/schemas/ClientResponse"
-                }
-              }
-            },
-            "description" : "OK"
-          }
-        },
-        "tags" : [ "complex-controller" ]
-      }
-    },
-    "/api/complexes/{id}/deletion-request" : {
-      "post" : {
-        "operationId" : "requestDeletion",
-        "parameters" : [ {
-          "in" : "path",
-          "name" : "id",
-          "required" : true,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        } ],
-        "requestBody" : {
-          "content" : {
-            "application/json" : {
-              "schema" : {
-                "$ref" : "#/components/schemas/DeletionRequest"
-              }
-            }
-          },
-          "required" : true
-        },
-        "responses" : {
-          "202" : {
-            "description" : "Accepted"
           }
         },
         "tags" : [ "complex-controller" ]
@@ -845,105 +605,6 @@
         "tags" : [ "complex-controller" ]
       }
     },
-    "/api/complexes/{id}/reports/dashboard" : {
-      "get" : {
-        "operationId" : "dashboard",
-        "parameters" : [ {
-          "in" : "path",
-          "name" : "id",
-          "required" : true,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "date",
-          "required" : true,
-          "schema" : {
-            "type" : "string",
-            "format" : "date"
-          }
-        } ],
-        "responses" : {
-          "200" : {
-            "content" : {
-              "*/*" : {
-                "schema" : {
-                  "$ref" : "#/components/schemas/Dashboard"
-                }
-              }
-            },
-            "description" : "OK"
-          }
-        },
-        "tags" : [ "report-controller" ]
-      }
-    },
-    "/api/complexes/{id}/reports/occupancy" : {
-      "get" : {
-        "operationId" : "occupancy",
-        "parameters" : [ {
-          "in" : "path",
-          "name" : "id",
-          "required" : true,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }, {
-          "in" : "query",
-          "name" : "from",
-          "required" : true,
-          "schema" : {
-            "type" : "string",
-            "format" : "date"
-          }
-        }, {
-          "in" : "query",
-          "name" : "to",
-          "required" : true,
-          "schema" : {
-            "type" : "string",
-            "format" : "date"
-          }
-        } ],
-        "responses" : {
-          "200" : {
-            "content" : {
-              "*/*" : {
-                "schema" : {
-                  "$ref" : "#/components/schemas/Occupancy"
-                }
-              }
-            },
-            "description" : "OK"
-          }
-        },
-        "tags" : [ "report-controller" ]
-      }
-    },
-    "/api/contact" : {
-      "post" : {
-        "operationId" : "contact",
-        "requestBody" : {
-          "content" : {
-            "application/json" : {
-              "schema" : {
-                "$ref" : "#/components/schemas/Contact"
-              }
-            }
-          },
-          "required" : true
-        },
-        "responses" : {
-          "202" : {
-            "description" : "Accepted"
-          }
-        },
-        "tags" : [ "message-controller" ]
-      }
-    },
     "/api/health" : {
       "get" : {
         "operationId" : "health",
@@ -960,27 +621,6 @@
           }
         },
         "tags" : [ "health-controller" ]
-      }
-    },
-    "/api/help" : {
-      "post" : {
-        "operationId" : "help",
-        "requestBody" : {
-          "content" : {
-            "application/json" : {
-              "schema" : {
-                "$ref" : "#/components/schemas/Help"
-              }
-            }
-          },
-          "required" : true
-        },
-        "responses" : {
-          "202" : {
-            "description" : "Accepted"
-          }
-        },
-        "tags" : [ "message-controller" ]
       }
     },
     "/api/media" : {
@@ -1059,125 +699,6 @@
           }
         },
         "tags" : [ "media-controller" ]
-      }
-    },
-    "/api/notifications" : {
-      "get" : {
-        "operationId" : "notifications",
-        "parameters" : [ {
-          "in" : "query",
-          "name" : "unreadOnly",
-          "required" : false,
-          "schema" : {
-            "type" : "boolean",
-            "default" : false
-          }
-        } ],
-        "responses" : {
-          "200" : {
-            "content" : {
-              "*/*" : {
-                "schema" : {
-                  "type" : "array",
-                  "items" : {
-                    "$ref" : "#/components/schemas/NotificationResponse"
-                  }
-                }
-              }
-            },
-            "description" : "OK"
-          }
-        },
-        "tags" : [ "feedback-controller" ]
-      }
-    },
-    "/api/notifications/mark-all-read" : {
-      "post" : {
-        "operationId" : "readAll",
-        "responses" : {
-          "204" : {
-            "description" : "No Content"
-          }
-        },
-        "tags" : [ "feedback-controller" ]
-      }
-    },
-    "/api/notifications/{id}/read" : {
-      "patch" : {
-        "operationId" : "read",
-        "parameters" : [ {
-          "in" : "path",
-          "name" : "id",
-          "required" : true,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        } ],
-        "responses" : {
-          "204" : {
-            "description" : "No Content"
-          }
-        },
-        "tags" : [ "feedback-controller" ]
-      }
-    },
-    "/api/reviews" : {
-      "post" : {
-        "operationId" : "review",
-        "requestBody" : {
-          "content" : {
-            "application/json" : {
-              "schema" : {
-                "$ref" : "#/components/schemas/ReviewInput"
-              }
-            }
-          },
-          "required" : true
-        },
-        "responses" : {
-          "200" : {
-            "content" : {
-              "*/*" : {
-                "schema" : {
-                  "$ref" : "#/components/schemas/ReviewResponse"
-                }
-              }
-            },
-            "description" : "OK"
-          }
-        },
-        "tags" : [ "feedback-controller" ]
-      }
-    },
-    "/api/reviews/complex/{complexId}" : {
-      "get" : {
-        "operationId" : "reviews",
-        "parameters" : [ {
-          "in" : "path",
-          "name" : "complexId",
-          "required" : true,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        } ],
-        "responses" : {
-          "200" : {
-            "content" : {
-              "*/*" : {
-                "schema" : {
-                  "type" : "array",
-                  "items" : {
-                    "$ref" : "#/components/schemas/ReviewResponse"
-                  }
-                }
-              }
-            },
-            "description" : "OK"
-          }
-        },
-        "tags" : [ "feedback-controller" ]
       }
     },
     "/api/spaces" : {
@@ -1264,15 +785,6 @@
             "type" : "string",
             "format" : "date"
           }
-        }, {
-          "in" : "query",
-          "name" : "durationMinutes",
-          "required" : false,
-          "schema" : {
-            "type" : "integer",
-            "format" : "int32",
-            "default" : 60
-          }
         } ],
         "responses" : {
           "200" : {
@@ -1337,7 +849,7 @@
         "tags" : [ "space-controller" ]
       },
       "patch" : {
-        "operationId" : "update_2",
+        "operationId" : "update_1",
         "parameters" : [ {
           "in" : "path",
           "name" : "id",
@@ -1573,95 +1085,11 @@
           }
         }
       },
-      "BookingParameters" : {
-        "type" : "object",
-        "properties" : {
-          "cancellationHours" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "depositPercent" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "minHoursBeforeBooking" : {
-            "type" : "integer",
-            "format" : "int32"
-          }
-        }
-      },
-      "ClientInput" : {
-        "required" : [ "firstName", "phone" ],
-        "type" : "object",
-        "properties" : {
-          "email" : {
-            "type" : "string"
-          },
-          "firstName" : {
-            "type" : "string"
-          },
-          "lastName" : {
-            "type" : "string"
-          },
-          "phone" : {
-            "type" : "string"
-          }
-        }
-      },
-      "ClientResponse" : {
-        "type" : "object",
-        "properties" : {
-          "email" : {
-            "type" : "string"
-          },
-          "firstName" : {
-            "type" : "string"
-          },
-          "id" : {
-            "type" : "string",
-            "format" : "uuid"
-          },
-          "lastName" : {
-            "type" : "string"
-          },
-          "phone" : {
-            "type" : "string"
-          }
-        }
-      },
       "ComplexInput" : {
         "type" : "object",
         "properties" : {
-          "bookingParameters" : {
-            "$ref" : "#/components/schemas/BookingParameters"
-          },
           "city" : {
             "type" : "string"
-          },
-          "email" : {
-            "type" : "string"
-          },
-          "facebook" : {
-            "type" : "string"
-          },
-          "instagram" : {
-            "type" : "string"
-          },
-          "latitude" : {
-            "maximum" : 90,
-            "exclusiveMaximum" : false,
-            "minimum" : -90,
-            "exclusiveMinimum" : false,
-            "type" : "number",
-            "format" : "double"
-          },
-          "longitude" : {
-            "maximum" : 180,
-            "exclusiveMaximum" : false,
-            "minimum" : -180,
-            "exclusiveMinimum" : false,
-            "type" : "number",
-            "format" : "double"
           },
           "name" : {
             "maxLength" : 80,
@@ -1694,48 +1122,21 @@
           },
           "street" : {
             "type" : "string"
-          },
-          "twitter" : {
-            "type" : "string"
           }
         }
       },
       "ComplexResponse" : {
         "type" : "object",
         "properties" : {
-          "averageRating" : {
-            "type" : "number",
-            "format" : "double"
-          },
-          "bookingParameters" : {
-            "$ref" : "#/components/schemas/BookingParameters"
-          },
           "city" : {
-            "type" : "string"
-          },
-          "email" : {
             "type" : "string"
           },
           "enabled" : {
             "type" : "boolean"
           },
-          "facebook" : {
-            "type" : "string"
-          },
           "id" : {
             "type" : "string",
             "format" : "uuid"
-          },
-          "instagram" : {
-            "type" : "string"
-          },
-          "latitude" : {
-            "type" : "number",
-            "format" : "double"
-          },
-          "longitude" : {
-            "type" : "number",
-            "format" : "double"
           },
           "name" : {
             "type" : "string"
@@ -1772,43 +1173,11 @@
           },
           "street" : {
             "type" : "string"
-          },
-          "twitter" : {
-            "type" : "string"
-          }
-        }
-      },
-      "Contact" : {
-        "required" : [ "email", "message", "name", "subject" ],
-        "type" : "object",
-        "properties" : {
-          "email" : {
-            "type" : "string"
-          },
-          "message" : {
-            "maxLength" : 2000,
-            "minLength" : 0,
-            "type" : "string"
-          },
-          "name" : {
-            "maxLength" : 100,
-            "minLength" : 0,
-            "type" : "string"
-          },
-          "phone" : {
-            "maxLength" : 50,
-            "minLength" : 0,
-            "type" : "string"
-          },
-          "subject" : {
-            "maxLength" : 150,
-            "minLength" : 0,
-            "type" : "string"
           }
         }
       },
       "Create" : {
-        "required" : [ "durationMinutes", "spaceId", "startTime" ],
+        "required" : [ "spaceId", "startTime" ],
         "type" : "object",
         "properties" : {
           "clientEmail" : {
@@ -1820,17 +1189,9 @@
           "clientPhone" : {
             "type" : "string"
           },
-          "complexClientId" : {
-            "type" : "string",
-            "format" : "uuid"
-          },
           "complexId" : {
             "type" : "string",
             "format" : "uuid"
-          },
-          "durationMinutes" : {
-            "type" : "integer",
-            "format" : "int32"
           },
           "spaceId" : {
             "type" : "string",
@@ -1839,33 +1200,6 @@
           "startTime" : {
             "type" : "string",
             "format" : "date-time"
-          }
-        }
-      },
-      "Dashboard" : {
-        "type" : "object",
-        "properties" : {
-          "appBookings" : {
-            "type" : "integer",
-            "format" : "int64"
-          },
-          "completed" : {
-            "type" : "integer",
-            "format" : "int64"
-          },
-          "counterBookings" : {
-            "type" : "integer",
-            "format" : "int64"
-          },
-          "spaces" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/SpaceStats"
-            }
-          },
-          "unfulfilled" : {
-            "type" : "integer",
-            "format" : "int64"
           }
         }
       },
@@ -1879,17 +1213,6 @@
             "type" : "boolean"
           },
           "to" : {
-            "type" : "string"
-          }
-        }
-      },
-      "DeletionRequest" : {
-        "required" : [ "reason" ],
-        "type" : "object",
-        "properties" : {
-          "reason" : {
-            "maxLength" : 1000,
-            "minLength" : 0,
             "type" : "string"
           }
         }
@@ -1912,52 +1235,11 @@
           }
         }
       },
-      "Google" : {
-        "required" : [ "idToken" ],
-        "type" : "object",
-        "properties" : {
-          "idToken" : {
-            "type" : "string"
-          }
-        }
-      },
       "Health" : {
         "type" : "object",
         "properties" : {
           "status" : {
             "type" : "string"
-          }
-        }
-      },
-      "Help" : {
-        "required" : [ "message", "subject" ],
-        "type" : "object",
-        "properties" : {
-          "message" : {
-            "maxLength" : 2000,
-            "minLength" : 0,
-            "type" : "string"
-          },
-          "subject" : {
-            "maxLength" : 150,
-            "minLength" : 0,
-            "type" : "string"
-          }
-        }
-      },
-      "HistoryEntry" : {
-        "type" : "object",
-        "properties" : {
-          "date" : {
-            "type" : "string",
-            "format" : "date-time"
-          },
-          "reason" : {
-            "type" : "string"
-          },
-          "status" : {
-            "type" : "string",
-            "enum" : [ "CREADA", "CONFIRMADA", "EN_CURSO", "FINALIZADA", "CANCELADA", "SIN_CONCURRENCIA" ]
           }
         }
       },
@@ -1989,86 +1271,6 @@
           }
         }
       },
-      "NotificationResponse" : {
-        "type" : "object",
-        "properties" : {
-          "bookingId" : {
-            "type" : "string",
-            "format" : "uuid"
-          },
-          "complexId" : {
-            "type" : "string",
-            "format" : "uuid"
-          },
-          "createdAt" : {
-            "type" : "string",
-            "format" : "date-time"
-          },
-          "endTime" : {
-            "type" : "string",
-            "format" : "date-time"
-          },
-          "id" : {
-            "type" : "string",
-            "format" : "uuid"
-          },
-          "message" : {
-            "type" : "string"
-          },
-          "read" : {
-            "type" : "boolean"
-          },
-          "spaceName" : {
-            "type" : "string"
-          },
-          "startTime" : {
-            "type" : "string",
-            "format" : "date-time"
-          },
-          "title" : {
-            "type" : "string"
-          },
-          "type" : {
-            "type" : "string"
-          }
-        }
-      },
-      "Occupancy" : {
-        "type" : "object",
-        "properties" : {
-          "cells" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/OccupancyCell"
-            }
-          },
-          "total" : {
-            "type" : "integer",
-            "format" : "int64"
-          }
-        }
-      },
-      "OccupancyCell" : {
-        "type" : "object",
-        "properties" : {
-          "bookings" : {
-            "type" : "integer",
-            "format" : "int64"
-          },
-          "day" : {
-            "type" : "string",
-            "enum" : [ "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY" ]
-          },
-          "hour" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "spaceId" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        }
-      },
       "Payment" : {
         "required" : [ "paid" ],
         "type" : "object",
@@ -2078,65 +1280,10 @@
           }
         }
       },
-      "ProfileUpdate" : {
-        "type" : "object",
-        "properties" : {
-          "address" : {
-            "type" : "string"
-          },
-          "birthDate" : {
-            "type" : "string"
-          },
-          "city" : {
-            "type" : "string"
-          },
-          "firstName" : {
-            "maxLength" : 2147483647,
-            "minLength" : 1,
-            "type" : "string"
-          },
-          "lastName" : {
-            "maxLength" : 2147483647,
-            "minLength" : 1,
-            "type" : "string"
-          },
-          "phone" : {
-            "type" : "string"
-          },
-          "province" : {
-            "type" : "string"
-          }
-        }
-      },
-      "RankingEntry" : {
-        "type" : "object",
-        "properties" : {
-          "bookings" : {
-            "type" : "integer",
-            "format" : "int64"
-          },
-          "complexId" : {
-            "type" : "string",
-            "format" : "uuid"
-          },
-          "complexName" : {
-            "type" : "string"
-          }
-        }
-      },
       "Register" : {
-        "required" : [ "email", "firstName", "lastName", "password" ],
+        "required" : [ "email", "firstName", "lastName", "password", "phone" ],
         "type" : "object",
         "properties" : {
-          "address" : {
-            "type" : "string"
-          },
-          "birthDate" : {
-            "type" : "string"
-          },
-          "city" : {
-            "type" : "string"
-          },
           "email" : {
             "type" : "string"
           },
@@ -2152,13 +1299,6 @@
             "type" : "string"
           },
           "phone" : {
-            "type" : "string"
-          },
-          "province" : {
-            "type" : "string"
-          },
-          "role" : {
-            "pattern" : "CLIENT|OWNER",
             "type" : "string"
           }
         }
@@ -2223,20 +1363,11 @@
             "type" : "string",
             "format" : "date-time"
           },
-          "history" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/HistoryEntry"
-            }
-          },
           "id" : {
             "type" : "string",
             "format" : "uuid"
           },
           "paid" : {
-            "type" : "boolean"
-          },
-          "reviewed" : {
             "type" : "boolean"
           },
           "seriesId" : {
@@ -2259,55 +1390,7 @@
           },
           "status" : {
             "type" : "string",
-            "enum" : [ "CREADA", "CONFIRMADA", "EN_CURSO", "FINALIZADA", "CANCELADA", "SIN_CONCURRENCIA" ]
-          }
-        }
-      },
-      "ReviewInput" : {
-        "required" : [ "bookingId", "score" ],
-        "type" : "object",
-        "properties" : {
-          "bookingId" : {
-            "type" : "string",
-            "format" : "uuid"
-          },
-          "comment" : {
-            "maxLength" : 1000,
-            "minLength" : 0,
-            "type" : "string"
-          },
-          "score" : {
-            "maximum" : 5,
-            "minimum" : 1,
-            "type" : "integer",
-            "format" : "int32"
-          }
-        }
-      },
-      "ReviewResponse" : {
-        "type" : "object",
-        "properties" : {
-          "clientName" : {
-            "type" : "string"
-          },
-          "comment" : {
-            "type" : "string"
-          },
-          "complexId" : {
-            "type" : "string",
-            "format" : "uuid"
-          },
-          "createdAt" : {
-            "type" : "string",
-            "format" : "date-time"
-          },
-          "id" : {
-            "type" : "string",
-            "format" : "uuid"
-          },
-          "score" : {
-            "type" : "integer",
-            "format" : "int32"
+            "enum" : [ "CONFIRMADA", "CANCELADA" ]
           }
         }
       },
@@ -2358,22 +1441,9 @@
       "SpaceInput" : {
         "type" : "object",
         "properties" : {
-          "capacity" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
           "complexId" : {
             "type" : "string",
             "format" : "uuid"
-          },
-          "description" : {
-            "type" : "string"
-          },
-          "floorType" : {
-            "type" : "string"
-          },
-          "infrastructure" : {
-            "type" : "string"
           },
           "name" : {
             "maxLength" : 2147483647,
@@ -2398,32 +1468,23 @@
           "status" : {
             "pattern" : "Disponible|Mantenimiento",
             "type" : "string"
+          },
+          "turnMinutes" : {
+            "type" : "integer",
+            "format" : "int32"
           }
         }
       },
       "SpaceResponse" : {
         "type" : "object",
         "properties" : {
-          "capacity" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
           "complexId" : {
             "type" : "string",
             "format" : "uuid"
           },
-          "description" : {
-            "type" : "string"
-          },
-          "floorType" : {
-            "type" : "string"
-          },
           "id" : {
             "type" : "string",
             "format" : "uuid"
-          },
-          "infrastructure" : {
-            "type" : "string"
           },
           "name" : {
             "type" : "string"
@@ -2443,26 +1504,10 @@
           },
           "status" : {
             "type" : "string"
-          }
-        }
-      },
-      "SpaceStats" : {
-        "type" : "object",
-        "properties" : {
-          "completed" : {
+          },
+          "turnMinutes" : {
             "type" : "integer",
-            "format" : "int64"
-          },
-          "spaceId" : {
-            "type" : "string",
-            "format" : "uuid"
-          },
-          "spaceName" : {
-            "type" : "string"
-          },
-          "unfulfilled" : {
-            "type" : "integer",
-            "format" : "int64"
+            "format" : "int32"
           }
         }
       },
@@ -2477,7 +1522,7 @@
           },
           "status" : {
             "type" : "string",
-            "enum" : [ "CREADA", "CONFIRMADA", "EN_CURSO", "FINALIZADA", "CANCELADA", "SIN_CONCURRENCIA" ]
+            "enum" : [ "CONFIRMADA", "CANCELADA" ]
           }
         }
       },
@@ -2511,9 +1556,6 @@
           },
           "phone" : {
             "type" : "string"
-          },
-          "profileComplete" : {
-            "type" : "boolean"
           },
           "province" : {
             "type" : "string"

@@ -8,23 +8,21 @@ import type { Booking, Complex, Space, User } from 'api';
 
 export const user: User = {
   id: 'u1', email: 'ana@test.com', firstName: 'Ana', lastName: 'Pérez', role: 'OWNER', phone: '351', province: 'Córdoba',
-  city: 'Córdoba', address: null, birthDate: '2000-01-01', enabled: true, profileComplete: true,
+  city: 'Córdoba', address: null, birthDate: '2000-01-01', enabled: true,
 };
 export const complex: Complex = {
-  id: 'c1', name: 'El Potrero', phone: '351', email: 'potrero@test.com', province: 'Córdoba', city: 'Córdoba', neighborhood: null,
-  street: 'Colón', number: '10', latitude: -31.4, longitude: -64.1, instagram: null, facebook: null, twitter: null,
-  photos: [], schedules: {}, bookingParameters: null, averageRating: 0, enabled: true, spaceTypes: ['Cancha Paddle'],
+  id: 'c1', name: 'El Potrero', phone: '3511234567', province: 'Córdoba', city: 'Córdoba', neighborhood: null,
+  street: 'Colón', number: '10', photos: [], schedules: {}, enabled: true, spaceTypes: ['Cancha Paddle'],
 };
 export const space: Space = {
-  id: 's1', complexId: 'c1', name: 'Cancha 1', description: null, spaceType: 'Cancha Paddle', price: 1000,
-  status: 'Disponible', capacity: 4, floorType: 'Cemento', infrastructure: 'Techada', photos: [],
+  id: 's1', complexId: 'c1', name: 'Cancha 1', spaceType: 'Cancha Paddle', price: 1000, turnMinutes: 90,
+  status: 'Disponible', photos: [],
 };
 export const booking: Booking = {
   id: 'b1', complexId: 'c1', complexName: 'El Potrero', spaceId: 's1', spaceName: 'Cancha 1', spaceType: 'Cancha Paddle',
   clientId: 'u1', clientName: 'Ana Pérez', clientPhone: null, clientEmail: null, startTime: '2099-01-10T20:00:00',
-  endTime: '2099-01-10T21:00:00', bookingDate: '2099-01-10', durationMinutes: 60, amount: 1000, paid: false,
-  status: 'CONFIRMADA', reviewed: false, appBooking: true, seriesId: null, cancellableUntil: '2099-01-10T18:00:00',
-  history: [{ status: 'CREADA', reason: null, date: '2099-01-01T10:00:00' }],
+  endTime: '2099-01-10T21:30:00', bookingDate: '2099-01-10', durationMinutes: 90, amount: 1500, paid: false,
+  status: 'CONFIRMADA', appBooking: true, seriesId: null, cancellableUntil: '2099-01-10T18:00:00',
 };
 
 export function signIn(value: User = user) {

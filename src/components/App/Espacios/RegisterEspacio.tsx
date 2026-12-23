@@ -12,7 +12,7 @@ export default function RegisterEspacio() {
     <Box sx={{ py: 2, maxWidth: 900, mx: 'auto' }}>
       <Button component={Link} to={back} variant="outlined" color="inherit" startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>Volver</Button>
       <SpaceForm
-        submitLabel="Registrar Espacio"
+        submitLabel="Registrar cancha"
         onSubmit={async (input) => {
           await createSpace({ ...input, complexId: idComplejo });
           navigate(back);

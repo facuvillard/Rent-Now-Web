@@ -1,8 +1,6 @@
 import { useState } from 'react';
-import { Box, Button, Chip, IconButton, Stack, Switch, Tooltip, Typography } from '@mui/material';
-import DeleteIcon from '@mui/icons-material/Delete';
-import EditIcon from '@mui/icons-material/Edit';
-import { deleteUser, getUsers, setUserEnabled, type User } from 'api';
+import { Box, Button, Chip, Switch } from '@mui/material';
+import { getUsers, setUserEnabled, type User } from 'api';
 import { useAuth } from 'auth/AuthProvider';
 import DataTable from 'components/utils/DataTable/DataTable';
 import Modal from 'components/utils/Dialog/Dialog';
@@ -14,8 +12,7 @@ import UserForm, { ROLES } from './UserForm';
 export default function Users() {
   const { user: me } = useAuth();
   const { data, setData, loading, error, reload } = useLoad(getUsers, []);
-  const [editing, setEditing] = useState<User | 'new'>();
-  const [doomed, setDoomed] = useState<User>();
+  const [creating, setCreating] = useState(false);
   const alert = useAlert();
 
   const toggle = async (user: User) => {
@@ -27,18 +24,6 @@ export default function Users() {
     }
   };
 
-  const remove = async () => {
-    try {
-      await deleteUser(doomed!.id);
-      alert.success('Usuario eliminado con éxito.');
-      reload();
-    } catch (e) {
-      alert.fail(e);
-    } finally {
-      setDoomed(undefined);
-    }
-  };
-
   return (
     <Box sx={{ py: 2 }}>
       <DataTable
@@ -47,7 +32,7 @@ export default function Users() {
         loading={loading && !data}
         error={error}
         rowKey={(u) => u.id}
-        toolbar={<Button variant="contained" size="small" onClick={() => setEditing('new')}>Agregar Usuario</Button>}
+        toolbar={<Button variant="contained" size="small" onClick={() => setCreating(true)}>Agregar Usuario</Button>}
         columns={[
           { title: 'NOMBRE', value: fullName },
           { title: 'EMAIL', value: (u) => u.email },
@@ -61,40 +46,18 @@ export default function Users() {
             ),
           },
         ]}
-        actions={(u) => (
-          <>
-            <Tooltip title="Editar Usuario">
-              <IconButton size="small" aria-label={`Editar a ${fullName(u)}`} onClick={() => setEditing(u)}>
-                <EditIcon fontSize="small" />
-              </IconButton>
-            </Tooltip>
-            <Tooltip title="Eliminar Usuario">
-              <IconButton size="small" aria-label={`Eliminar a ${fullName(u)}`} disabled={u.id === me?.id} onClick={() => setDoomed(u)}>
-                <DeleteIcon fontSize="small" />
-              </IconButton>
-            </Tooltip>
-          </>
-        )}
       />
-      <Modal title={editing === 'new' ? 'Nuevo Usuario' : 'Editar Usuario'} open={!!editing} setOpen={() => setEditing(undefined)} size="md">
-        {editing && (
+      <Modal title="Nuevo Usuario" open={creating} setOpen={() => setCreating(false)} size="md">
+        {creating && (
           <UserForm
-            user={editing === 'new' ? undefined : editing}
-            onCancel={() => setEditing(undefined)}
+            onCancel={() => setCreating(false)}
             onSaved={(message) => {
-              setEditing(undefined);
+              setCreating(false);
               alert.success(message);
               reload();
             }}
           />
         )}
-      </Modal>
-      <Modal title="Eliminar Usuario" open={!!doomed} setOpen={() => setDoomed(undefined)}>
-        <Typography mb={3}>¿Seguro que querés eliminar a {doomed && fullName(doomed)}? No va a poder ingresar más.</Typography>
-        <Stack direction="row" spacing={2} justifyContent="flex-end">
-          <Button color="inherit" onClick={() => setDoomed(undefined)}>Cancelar</Button>
-          <Button variant="contained" color="error" onClick={remove}>Sí, Eliminar</Button>
-        </Stack>
       </Modal>
       {alert.node}
     </Box>

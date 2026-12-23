@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Link as RouterLink, Navigate } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 import {
   Alert, Avatar, Box, Button, CircularProgress, Grid, IconButton, InputAdornment, Link, Paper, Stack, TextField, Typography,
 } from '@mui/material';
@@ -7,12 +7,12 @@ import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import SportsSoccerIcon from '@mui/icons-material/SportsSoccer';
 import Visibility from '@mui/icons-material/Visibility';
 import VisibilityOff from '@mui/icons-material/VisibilityOff';
-import { errorMessage, forgotPassword, googleLogin, login, type Session } from 'api';
+import { errorMessage, forgotPassword, login, type Session } from 'api';
 import { useAuth } from 'auth/AuthProvider';
 import { saveSession } from 'auth/session';
 import fondo from 'assets/img/login-img.jpg';
 import * as Routes from 'constants/routes';
-import GoogleButton from './GoogleButton';
+import { WHATSAPP_URL } from 'constants/support';
 
 export default function Login() {
   const { user } = useAuth();
@@ -108,10 +108,11 @@ export default function Login() {
               {busy ? <CircularProgress size={24} color="inherit" /> : 'Ingresar a RentNow'}
             </Button>
           </Box>
-          <GoogleButton onToken={(token) => void signIn(googleLogin(token))} />
           <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" spacing={1} sx={{ mt: 2 }}>
             <Link component="button" type="button" variant="body2" underline="hover" onClick={recover}>¿Olvidaste tu contraseña?</Link>
-            <Link component={RouterLink} to="/#Contacto" variant="body2" underline="hover">¿Nuevo complejo? Contáctanos</Link>
+            {WHATSAPP_URL && (
+              <Link href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" variant="body2" underline="hover">Ayuda por WhatsApp</Link>
+            )}
           </Stack>
         </Box>
       </Grid>
