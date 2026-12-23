@@ -12,7 +12,7 @@ export const user: User = {
 };
 export const complex: Complex = {
   id: 'c1', name: 'El Potrero', phone: '3511234567', province: 'Córdoba', city: 'Córdoba', neighborhood: null,
-  street: 'Colón', number: '10', photos: [], schedules: {}, enabled: true, spaceTypes: ['Cancha Paddle'],
+  street: 'Colón', number: '10', photos: [], schedules: {}, enabled: true, spaceTypes: ['Cancha Paddle'], latitude: null, longitude: null,
 };
 export const space: Space = {
   id: 's1', complexId: 'c1', name: 'Cancha 1', spaceType: 'Cancha Paddle', price: 1000, turnMinutes: 90,
